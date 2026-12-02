@@ -3,15 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Правила Minecraft-сервера SitechkoMine: 19 основных правил, команда, суд, постройки, работы, магазины и RP-торговля. IP sitechko.aternos.me:45209, версия 26.3. Калькулятор штрафов в аметистах и алмазах.">
+  <meta name="description" content="Правила Minecraft-сервера SitechkoMine: 19 основных правил, команда, суд, постройки, профессии и торговля. IP sitechko.aternos.me:45209, версия 26.3. Калькулятор штрафов в аметистах и алмазах, шаблоны заявлений в суд и президенту.">
   <meta name="theme-color" content="#1a1410">
   <title>SitechkoMine — Правила сервера</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231a1410'/%3E%3Cpath d='M9 6h14l3 7-10 13L6 13l3-7z' fill='%23ffb84d'/%3E%3C/svg%3E">
 
-  <!-- Внешние ресурсы: шрифты Google Fonts и публичный API статуса mcsrvstat.us -->
+  <!-- Внешние ресурсы: шрифты Google Fonts и публичные API статуса сервера -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://api.mcsrvstat.us" crossorigin>
+  <link rel="preconnect" href="https://api.mcstatus.io" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Press+Start+2P&family=Rubik:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
   <style>
@@ -890,6 +891,13 @@
       line-height: 1.3;
     }
 
+    .server-live__checked {
+      color: var(--text-3);
+      font-size: 0.66rem;
+      line-height: 1.3;
+      opacity: 0.78;
+    }
+
     .server-live__refresh {
       display: inline-grid;
       flex: none;
@@ -1665,33 +1673,117 @@
       height: 13px;
     }
 
+
     /* ==========================================================================
-       7.1 Магазины и RP-торговля
+       7.1 Сворачивание основных правил
        ========================================================================== */
-    .shop-section {
+    .rules-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin: -8px 0 18px;
+    }
+
+    .rules-toolbar__label {
+      color: var(--text-3);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .rules-toolbar__label strong {
+      margin-right: 5px;
+      color: var(--yellow);
+      font-family: var(--font-display);
+      font-size: 0.62rem;
+      font-weight: 400;
+    }
+
+    .rules-toggle {
+      display: inline-flex;
+      flex: none;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 14px;
+      border: 1px solid rgba(255, 209, 102, 0.24);
+      border-radius: 8px;
+      color: var(--yellow);
+      background: rgba(255, 209, 102, 0.06);
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 3px 0 rgba(122, 61, 15, 0.55);
+      transition: color var(--transition), border-color var(--transition), background var(--transition), transform var(--transition), box-shadow var(--transition);
+    }
+
+    .rules-toggle svg {
+      width: 16px;
+      height: 16px;
+      transition: transform var(--transition);
+    }
+
+    .rules-toggle:hover {
+      border-color: rgba(255, 209, 102, 0.48);
+      background: rgba(255, 209, 102, 0.12);
+      transform: translateY(-1px);
+    }
+
+    .rules-toggle:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 rgba(122, 61, 15, 0.55);
+    }
+
+    .rules-toggle[aria-expanded="false"] svg {
+      transform: rotate(180deg);
+    }
+
+    .rules-collapse {
+      position: relative;
+      transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .rules-collapse.is-collapsed {
+      overflow: hidden;
+    }
+
+    .rules-collapse.is-collapsed::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 90px;
+      pointer-events: none;
+      background: linear-gradient(180deg, rgba(26, 20, 16, 0), rgba(26, 20, 16, 0.96) 88%);
+    }
+
+    /* ==========================================================================
+       7.2 Заявления в суд и президенту
+       ========================================================================== */
+    .forms-section {
       padding: 0 0 clamp(60px, 8vw, 100px);
     }
 
-    .shop-layout {
+    .forms-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: clamp(16px, 2vw, 22px);
       align-items: start;
     }
 
-    .shop-card {
+    .form-card {
       position: relative;
-      padding: clamp(20px, 2.4vw, 28px);
-      overflow: hidden;
-      border: 1px solid rgba(255, 209, 102, 0.1);
-      border-radius: var(--radius-lg);
-      background: linear-gradient(160deg, rgba(43, 32, 24, 0.88), rgba(34, 26, 19, 0.72));
+      padding: clamp(18px, 2.2vw, 24px);
+      border: 1px solid rgba(255, 209, 102, 0.12);
+      border-radius: 14px;
+      background: linear-gradient(160deg, rgba(43, 32, 24, 0.9), rgba(34, 26, 19, 0.76));
       box-shadow: var(--shadow-card);
       -webkit-backdrop-filter: blur(12px);
       backdrop-filter: blur(12px);
     }
 
-    .shop-card::before {
+    .form-card::before {
       content: "";
       position: absolute;
       inset: 0 0 auto;
@@ -1699,215 +1791,166 @@
       background: linear-gradient(90deg, transparent, rgba(255, 209, 102, 0.45), transparent);
     }
 
-    .shop-card__head {
+    .form-card__head {
       display: flex;
       align-items: flex-start;
       gap: 12px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
-    .shop-card__icon {
+    .form-card__icon {
       display: grid;
       flex: none;
       width: 42px;
       height: 42px;
       place-items: center;
-      border: 1px solid rgba(255, 209, 102, 0.16);
-      border-radius: 12px;
+      border: 2px solid rgba(255, 209, 102, 0.24);
+      border-radius: 5px;
       color: var(--yellow);
-      background: linear-gradient(135deg, rgba(255, 159, 67, 0.16), rgba(255, 209, 102, 0.08));
+      background: linear-gradient(135deg, rgba(255, 159, 67, 0.2), rgba(255, 209, 102, 0.08));
+      box-shadow: inset 0 0 0 2px rgba(26, 20, 16, 0.5);
     }
 
-    .shop-card__icon svg {
+    .form-card__icon svg {
       width: 22px;
       height: 22px;
     }
 
-    .shop-card__title {
-      margin: 0;
-      font-size: 1.08rem;
-      font-weight: 700;
+    .form-card__titles {
+      min-width: 0;
+    }
+
+    .form-card__kicker {
+      display: block;
+      color: var(--orange);
+      font-family: var(--font-display);
+      font-size: 0.46rem;
+      line-height: 1.6;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .form-card__title {
+      margin: 3px 0 0;
+      font-size: 1.02rem;
       line-height: 1.35;
     }
 
-    .shop-card__subtitle {
-      margin: 3px 0 0;
+    .form-card__tag {
+      flex: none;
+      margin-left: auto;
+      padding: 4px 7px;
+      border: 1px solid rgba(255, 209, 102, 0.2);
+      border-radius: 3px;
       color: var(--text-3);
-      font-size: 0.8rem;
-      line-height: 1.45;
+      background: rgba(26, 20, 16, 0.4);
+      font-family: var(--font-mono);
+      font-size: 0.58rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
     }
 
-    .shop-rules {
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-      margin: 0;
-      padding: 0;
-      list-style: none;
+    .form-paper {
+      position: relative;
+      padding: 16px 16px 16px 28px;
+      border: 2px solid #6d4a2e;
+      border-radius: 3px;
+      background:
+        repeating-linear-gradient(0deg, rgba(255, 224, 138, 0.022) 0 1px, transparent 1px 24px),
+        linear-gradient(160deg, #2c2118, #241b12);
+      box-shadow:
+        0 0 0 2px #1a120c,
+        0 0 0 4px rgba(255, 159, 67, 0.16),
+        inset 0 0 28px rgba(0, 0, 0, 0.38);
     }
 
-    .shop-rule {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 14px;
-      padding: 11px 12px;
-      border: 1px solid rgba(255, 255, 255, 0.04);
-      border-radius: 12px;
-      background: rgba(26, 20, 16, 0.42);
-      transition: background var(--transition), border-color var(--transition);
+    .form-paper::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 8px;
+      width: 3px;
+      background: linear-gradient(180deg, #8a5a33, #5a3a22 55%, #8a5a33);
+      box-shadow: 5px 0 0 rgba(0, 0, 0, 0.12);
     }
 
-    .shop-rule:hover {
-      border-color: rgba(255, 209, 102, 0.12);
-      background: rgba(26, 20, 16, 0.6);
-    }
-
-    .shop-rule__text {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      color: var(--text-2);
-      font-size: 0.92rem;
-      line-height: 1.5;
-    }
-
-    .shop-rule__marker {
-      flex: none;
-      width: 8px;
-      height: 8px;
-      margin-top: 7px;
+    .form-paper::after {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border: 1px dashed rgba(255, 209, 102, 0.1);
       border-radius: 2px;
-      background: linear-gradient(135deg, var(--orange), var(--yellow));
-      box-shadow: 0 0 8px rgba(255, 159, 67, 0.3);
+      pointer-events: none;
     }
 
-    .shop-rule .price-badge {
-      flex: none;
-      padding: 5px 9px;
-      font-size: 0.72rem;
+    .form-paper__text {
+      position: relative;
+      z-index: 1;
+      margin: 0;
+      color: #f2e3cc;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      line-height: 1.75;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
     }
 
-    .price-list-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
-    }
-
-    .price-item {
+    .form-card__actions {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 10px 11px;
-      border: 1px solid rgba(255, 255, 255, 0.045);
-      border-radius: 11px;
-      background: rgba(26, 20, 16, 0.42);
-      transition: border-color var(--transition), background var(--transition);
-    }
-
-    .price-item:hover {
-      border-color: rgba(255, 209, 102, 0.14);
-      background: rgba(26, 20, 16, 0.6);
-    }
-
-    .price-item__copy {
-      display: flex;
-      min-width: 0;
-      flex-direction: column;
-      line-height: 1.25;
-    }
-
-    .price-item__name {
-      color: var(--text);
-      font-size: 0.86rem;
-      font-weight: 600;
-    }
-
-    .price-item__unit {
-      margin-top: 2px;
-      color: var(--text-3);
-      font-size: 0.7rem;
-    }
-
-    .price-item .price-badge {
-      flex: none;
-      padding: 4px 7px;
-      font-size: 0.68rem;
-    }
-
-    .price-item .price-badge .currency-icon {
-      width: 12px;
-      height: 12px;
-    }
-
-    .shop-note {
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-      margin: 13px 0 0;
-      color: var(--text-3);
-      font-size: 0.76rem;
-      line-height: 1.55;
-    }
-
-    .shop-note__dot {
-      flex: none;
-      width: 6px;
-      height: 6px;
-      margin-top: 6px;
-      border-radius: 50%;
-      background: var(--orange);
-      box-shadow: 0 0 8px rgba(255, 159, 67, 0.5);
-    }
-
-    .ideas-strip {
-      margin-top: clamp(16px, 2vw, 22px);
-      padding: clamp(18px, 2.4vw, 24px);
-      border: 1px dashed rgba(255, 209, 102, 0.18);
-      border-radius: var(--radius-lg);
-      background:
-        radial-gradient(circle at 100% 0%, rgba(255, 209, 102, 0.09), transparent 55%),
-        rgba(35, 27, 20, 0.55);
-    }
-
-    .ideas-strip__title {
-      margin: 0 0 12px;
-      color: var(--text);
-      font-size: 0.95rem;
-      font-weight: 700;
-    }
-
-    .idea-chips {
-      display: flex;
+      margin-top: 12px;
       flex-wrap: wrap;
-      gap: 8px;
     }
 
-    .idea-chip {
+    .form-copy {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 7px 11px;
-      border: 1px solid rgba(255, 209, 102, 0.14);
-      border-radius: 999px;
-      color: var(--text-2);
-      background: rgba(255, 209, 102, 0.05);
+      gap: 8px;
+      padding: 9px 13px;
+      border: 1px solid rgba(255, 224, 138, 0.5);
+      border-radius: 5px;
+      color: #241b12;
+      background: var(--gradient-main);
+      font-family: var(--font-body);
       font-size: 0.78rem;
-      line-height: 1.3;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #a35f1f;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.2s ease;
     }
 
-    .idea-chip__dot {
-      flex: none;
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--yellow);
-      box-shadow: 0 0 7px rgba(255, 209, 102, 0.55);
+    .form-copy svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .form-copy:hover {
+      filter: brightness(1.06);
+    }
+
+    .form-copy:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #a35f1f;
+    }
+
+    .form-copy.is-copied {
+      color: #12200f;
+      border-color: rgba(142, 232, 154, 0.6);
+      background: linear-gradient(135deg, #8ee89a, #56d364);
+      box-shadow: 0 4px 0 #2f7a38;
+    }
+
+    .form-card__hint {
+      color: var(--text-3);
+      font-size: 0.68rem;
+      line-height: 1.4;
     }
 
     /* ==========================================================================
-       7.2 Калькулятор штрафов
+       7.3 Калькулятор штрафов
        ========================================================================== */
     .calc-trigger {
       color: var(--yellow);
@@ -2476,10 +2519,6 @@
       .rules-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
-
-      .shop-layout {
-        grid-template-columns: 1fr;
-      }
     }
 
     @media (max-width: 768px) {
@@ -2506,6 +2545,10 @@
       }
 
       .rules-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .forms-grid {
         grid-template-columns: 1fr;
       }
 
@@ -2583,20 +2626,6 @@
 
       .extra-rule .price-badge {
         margin-left: 18px;
-      }
-
-      .shop-rule {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 8px;
-      }
-
-      .shop-rule .price-badge {
-        margin-left: 18px;
-      }
-
-      .price-list-grid {
-        grid-template-columns: 1fr;
       }
 
       .calc-overlay {
@@ -2757,6 +2786,41 @@
 
       .rule-card__footer {
         flex-wrap: wrap;
+      }
+
+      .rules-toolbar {
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .rules-toggle {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .form-card__tag {
+        display: none;
+      }
+
+      .form-paper {
+        padding: 14px 12px 14px 24px;
+      }
+
+      .form-paper__text {
+        font-size: 0.68rem;
+      }
+
+      .form-card__actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .form-copy {
+        justify-content: center;
+      }
+
+      .form-card__hint {
+        text-align: center;
       }
 
       .price-badge {
@@ -2981,7 +3045,7 @@
         <h1 class="hero__title">SitechkoMine</h1>
       </div>
 
-      <p class="hero__subtitle">Правила, команда и работы</p>
+      <p class="hero__subtitle">Правила, команда, работы и суд</p>
       <p class="hero__lead">Уютный Minecraft-мир, где ценят уважение, творчество и честную игру.</p>
 
       <div class="status-line" aria-label="Статус: актуально, версия 26.3">
@@ -3008,7 +3072,7 @@
 
       <div class="hero__stats" aria-label="Кратко о сервере">
         <span class="hero__stat"><strong>19</strong> правил</span>
-        <span class="hero__stat"><strong>10</strong> разделов</span>
+        <span class="hero__stat"><strong>11</strong> разделов</span>
         <span class="hero__stat"><strong>2</strong> валюты</span>
       </div>
     </div>
@@ -3072,6 +3136,7 @@
               <span class="server-live__label">Статус</span>
               <strong class="server-live__text" id="serverLiveText">Проверяем сервер…</strong>
               <span class="server-live__players" id="serverLivePlayers"></span>
+              <span class="server-live__checked" id="serverLiveChecked"></span>
               <button class="server-live__refresh" id="serverRefresh" type="button" aria-label="Обновить статус сервера" title="Обновить статус">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-refresh"></use></svg>
               </button>
@@ -3142,7 +3207,17 @@
           <p>Коротко, по делу и с уважением к каждому игроку. IC — всё, что происходит внутри игрового мира. Штрафы указаны в выбранной валюте, а несколько нарушений можно сложить в калькуляторе.</p>
         </div>
 
-        <div class="rules-grid" id="rulesGrid"></div>
+        <div class="rules-toolbar reveal">
+          <span class="rules-toolbar__label"><strong>19</strong> правил сервера</span>
+          <button class="rules-toggle" id="rulesToggle" type="button" aria-expanded="true" aria-controls="rulesCollapse">
+            <span data-rules-toggle-label>Свернуть правила</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-chevron"></use></svg>
+          </button>
+        </div>
+
+        <div class="rules-collapse" id="rulesCollapse">
+          <div class="rules-grid" id="rulesGrid"></div>
+        </div>
       </div>
     </section>
 
@@ -3169,7 +3244,7 @@
         <div class="section-heading reveal">
           <span class="section-heading__kicker">Работы</span>
           <h2 id="jobs-heading">Профессии сервера</h2>
-          <p>Шахтёр, фермер, строитель и RP-продавец — четыре пути для тех, кто хочет приносить пользу серверу.</p>
+          <p>Шахтёр, фермер, строитель, владелец магазина, RP-продавец и судья — шесть путей для тех, кто хочет приносить пользу серверу.</p>
         </div>
 
         <div class="accordion-list" id="jobsList"></div>
@@ -3177,58 +3252,111 @@
     </section>
 
     <!-- ==========================================================================
-         Магазины и RP-торговля
+         Шаблоны заявлений
          ========================================================================== -->
-    <section class="shop-section" id="shop" aria-labelledby="shop-heading">
+    <section class="forms-section" id="forms" aria-labelledby="forms-heading">
       <div class="container">
         <div class="section-heading reveal">
-          <span class="section-heading__kicker">Торговля</span>
-          <h2 id="shop-heading">Магазины и RP-торговля</h2>
-          <p>Продавец платит налоги, держит прилавок в порядке и не продаёт запрещённые товары. Для RP-точек действует понятный прайс.</p>
+          <span class="section-heading__kicker">Документы</span>
+          <h2 id="forms-heading">Заявления в суд и президенту</h2>
+          <p>Готовые шаблоны в стиле серверной книги. Скопируйте текст, замените значения в квадратных скобках и передайте адресату.</p>
         </div>
 
-        <div class="shop-layout">
-          <article class="shop-card reveal">
-            <div class="shop-card__head">
-              <span class="shop-card__icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><use href="#icon-store"></use></svg>
+        <div class="forms-grid">
+          <article class="form-card reveal">
+            <div class="form-card__head">
+              <span class="form-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><use href="#icon-gavel"></use></svg>
               </span>
-              <div>
-                <h3 class="shop-card__title">Правила владельца магазина</h3>
-                <p class="shop-card__subtitle">6 правил • налоги и честная торговля</p>
+              <div class="form-card__titles">
+                <span class="form-card__kicker">Суд</span>
+                <h3 class="form-card__title">Заявление в суд</h3>
               </div>
+              <span class="form-card__tag">шаблон</span>
             </div>
-            <ul class="shop-rules" id="shopRules"></ul>
+
+            <div class="form-paper">
+              <pre class="form-paper__text" id="courtTemplate">В СУД СЕРВЕРА SITECHKOMINE
+Судье: [ник судьи]
+От: [ваш ник]
+Дата: [дата]
+
+ЗАЯВЛЕНИЕ
+
+1. Суть дела:
+[что произошло]
+
+2. Нарушенное правило:
+[номер и название правила]
+
+3. Доказательства:
+[скриншоты / видео / свидетели]
+
+4. Свидетели:
+[ники]
+
+5. Требования:
+[вернуть вещи / взыскать штраф]
+
+Подпись: [ваш ник]</pre>
+            </div>
+
+            <div class="form-card__actions">
+              <button class="form-copy" type="button" data-copy-template="courtTemplate">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-copy"></use></svg>
+                <span data-copy-template-label>Скопировать</span>
+              </button>
+              <span class="form-card__hint">Замените [текст] на свои данные</span>
+            </div>
           </article>
 
-          <article class="shop-card reveal" style="--reveal-delay:80ms">
-            <div class="shop-card__head">
-              <span class="shop-card__icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><use href="#icon-amethyst"></use></svg>
+          <article class="form-card reveal" style="--reveal-delay:80ms">
+            <div class="form-card__head">
+              <span class="form-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><use href="#icon-crown"></use></svg>
               </span>
-              <div>
-                <h3 class="shop-card__title">Прайс RP-продавца</h3>
-                <p class="shop-card__subtitle">Ориентировочные цены • аметисты и алмазы</p>
+              <div class="form-card__titles">
+                <span class="form-card__kicker">Президент</span>
+                <h3 class="form-card__title">Заявление президенту</h3>
               </div>
+              <span class="form-card__tag">шаблон</span>
             </div>
-            <div class="price-list-grid" id="shopPriceList"></div>
-            <p class="shop-note">
-              <span class="shop-note__dot" aria-hidden="true"></span>
-              <span>Цены можно снижать, но не завышать выше прайса. Алмазы считаются по курсу x2; 1 стак = 64 единицы.</span>
-            </p>
-          </article>
-        </div>
 
-        <div class="ideas-strip reveal">
-          <h3 class="ideas-strip__title">Идеи для RP-точки</h3>
-          <div class="idea-chips">
-            <span class="idea-chip"><span class="idea-chip__dot" aria-hidden="true"></span>Пекарня с ежедневной выпечкой</span>
-            <span class="idea-chip"><span class="idea-chip__dot" aria-hidden="true"></span>Таверна с RP-меню</span>
-            <span class="idea-chip"><span class="idea-chip__dot" aria-hidden="true"></span>Лавка зелий и снадобий</span>
-            <span class="idea-chip"><span class="idea-chip__dot" aria-hidden="true"></span>Гильдия проводников</span>
-            <span class="idea-chip"><span class="idea-chip__dot" aria-hidden="true"></span>Прокат инструментов</span>
-            <span class="idea-chip"><span class="idea-chip__dot" aria-hidden="true"></span>Аукцион редких вещей</span>
-          </div>
+            <div class="form-paper">
+              <pre class="form-paper__text" id="presidentTemplate">ПРЕЗИДЕНТУ СЕРВЕРА SITECHKOMINE
+FlameRaper
+Копия: ghostnkita
+От: [ваш ник]
+Дата: [дата]
+
+ЗАЯВЛЕНИЕ
+
+1. Тема:
+[жалоба / просьба / предложение]
+
+2. Обстоятельства:
+[что произошло]
+
+3. Что уже сделано:
+[обращался к судье / заместителю]
+
+4. Доказательства:
+[скриншоты / видео / свидетели]
+
+5. Просьба:
+[что нужно сделать]
+
+Подпись: [ваш ник]</pre>
+            </div>
+
+            <div class="form-card__actions">
+              <button class="form-copy" type="button" data-copy-template="presidentTemplate">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-copy"></use></svg>
+                <span data-copy-template-label>Скопировать</span>
+              </button>
+              <span class="form-card__hint">Замените [текст] на свои данные</span>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -3519,14 +3647,14 @@
       {
         id: "rp-1",
         section: "rp-seller",
-        text: "Продавать только товары и услуги из согласованного прайса.",
+        text: "Продавать только товары и услуги из согласованного с администрацией списка.",
         type: "amount",
         price: { amethyst: 16, diamond: 32 }
       },
       {
         id: "rp-2",
         section: "rp-seller",
-        text: "Не завышать цены выше прайса — снижать цену можно.",
+        text: "Не завышать цены выше согласованных — снижать цену можно.",
         type: "amount",
         price: { amethyst: 32, diamond: 64 }
       },
@@ -3700,6 +3828,50 @@
         price: { amethyst: 64, diamond: 128 }
       },
 
+      /* Работа: судья */
+      {
+        id: "judge-1",
+        section: "judge",
+        text: "Рассматривать дело в течение трёх игровых дней и не затягивать процесс.",
+        type: "amount",
+        price: { amethyst: 32, diamond: 64 }
+      },
+      {
+        id: "judge-2",
+        section: "judge",
+        text: "Требовать доказательства и выслушивать обе стороны до вынесения решения.",
+        type: "amount",
+        price: { amethyst: 32, diamond: 64 }
+      },
+      {
+        id: "judge-3",
+        section: "judge",
+        text: "Не брать взятки и не решать дело в свою пользу.",
+        type: "stack",
+        price: { amethyst: "1 стак", diamond: "2 стака" }
+      },
+      {
+        id: "judge-4",
+        section: "judge",
+        text: "Брать самоотвод, если судья — участник спора или заинтересован в исходе.",
+        type: "amount",
+        price: { amethyst: 32, diamond: 64 }
+      },
+      {
+        id: "judge-5",
+        section: "judge",
+        text: "Оглашать решение публично и объяснять его основания.",
+        type: "amount",
+        price: { amethyst: 16, diamond: 32 }
+      },
+      {
+        id: "judge-6",
+        section: "judge",
+        text: "Вести протокол заседания и передавать копию президенту.",
+        type: "amount",
+        price: { amethyst: 16, diamond: 32 }
+      },
+
       /* Работа: шахтёр */
       {
         id: "miner-2",
@@ -3828,32 +4000,26 @@
         icon: "icon-hammer"
       },
       {
+        id: "seller",
+        group: "jobs",
+        title: "Владелец магазина",
+        subtitle: "6 правил • налоги и честная торговля",
+        icon: "icon-store"
+      },
+      {
         id: "rp-seller",
         group: "jobs",
         title: "RP-продавец",
-        subtitle: "4 правила • прайс и честность",
-        icon: "icon-store"
+        subtitle: "4 правила • честная торговля",
+        icon: "icon-amethyst"
+      },
+      {
+        id: "judge",
+        group: "jobs",
+        title: "Судья",
+        subtitle: "6 правил • справедливость и протокол",
+        icon: "icon-gavel"
       }
-    ];
-
-    /* Прайс RP-продавца. Алмазы указаны по курсу x2. */
-    const SHOP_PRICES = [
-      { id: "shop-bread", name: "Хлеб", unit: "1 шт", price: { amethyst: 2, diamond: 4 } },
-      { id: "shop-apple", name: "Яблоко", unit: "1 шт", price: { amethyst: 3, diamond: 6 } },
-      { id: "shop-pie", name: "Тыквенный пирог", unit: "1 шт", price: { amethyst: 8, diamond: 16 } },
-      { id: "shop-heal", name: "Зелье лечения", unit: "1 шт", price: { amethyst: 12, diamond: 24 } },
-      { id: "shop-stone-kit", name: "Каменный инструмент", unit: "1 шт", price: { amethyst: 6, diamond: 12 } },
-      { id: "shop-iron-kit", name: "Железный инструмент", unit: "1 шт", price: { amethyst: 16, diamond: 32 } },
-      { id: "shop-diamond-kit", name: "Алмазный инструмент", unit: "1 шт", price: { amethyst: 48, diamond: 96 } },
-      { id: "shop-repair", name: "Ремонт инструмента", unit: "1 услуга", price: { amethyst: 8, diamond: 16 } },
-      { id: "shop-delivery", name: "Доставка заказа", unit: "1 услуга", price: { amethyst: 6, diamond: 12 } },
-      { id: "shop-tour", name: "Экскурсия по серверу", unit: "1 услуга", price: { amethyst: 10, diamond: 20 } },
-      { id: "shop-escort", name: "Сопровождение", unit: "1 услуга", price: { amethyst: 16, diamond: 32 } },
-      { id: "shop-horse", name: "Аренда лошади", unit: "1 день", price: { amethyst: 12, diamond: 24 } },
-      { id: "shop-book", name: "Зачарованная книга", unit: "1 шт", price: { amethyst: 32, diamond: 64 } },
-      { id: "shop-disc", name: "Музыкальный диск", unit: "1 шт", price: { amethyst: 24, diamond: 48 } },
-      { id: "shop-head", name: "Голова моба", unit: "1 шт", price: { amethyst: 20, diamond: 40 } },
-      { id: "shop-map", name: "Карта сокровищ", unit: "1 шт", price: { amethyst: 18, diamond: 36 } }
     ];
 
     /* ==========================================================================
@@ -4129,43 +4295,7 @@
     }
 
     function findPricedItem(id) {
-      return RULES.find((item) => String(item.id) === id) ||
-        SHOP_PRICES.find((item) => String(item.id) === id);
-    }
-
-    function renderShop() {
-      const rulesList = document.getElementById("shopRules");
-      const priceGrid = document.getElementById("shopPriceList");
-
-      if (rulesList) {
-        rulesList.innerHTML = RULES
-          .filter((rule) => rule.section === "seller")
-          .map((rule) => (
-            '<li class="shop-rule">' +
-              '<span class="shop-rule__text">' +
-                '<span class="shop-rule__marker" aria-hidden="true"></span>' +
-                "<span>" + escapeHTML(rule.text) + "</span>" +
-              "</span>" +
-              '<span class="' + priceBadgeClass(rule) + '" data-rule-id="' + rule.id + '" aria-label="Штраф: ' + escapeHTML(priceText(rule, currentCurrency)) + '">' +
-                priceBadgeInner(rule, currentCurrency) +
-              "</span>" +
-            "</li>"
-          )).join("");
-      }
-
-      if (priceGrid) {
-        priceGrid.innerHTML = SHOP_PRICES.map((item) => (
-          '<div class="price-item">' +
-            '<span class="price-item__copy">' +
-              '<span class="price-item__name">' + escapeHTML(item.name) + "</span>" +
-              '<span class="price-item__unit">' + escapeHTML(item.unit) + "</span>" +
-            "</span>" +
-            '<span class="price-badge" data-shop-id="' + item.id + '" aria-label="Цена: ' + escapeHTML(priceText(item, currentCurrency)) + '">' +
-              priceBadgeInner(item, currentCurrency) +
-            "</span>" +
-          "</div>"
-        )).join("");
-      }
+      return RULES.find((item) => String(item.id) === id);
     }
 
     /* ==========================================================================
@@ -4194,16 +4324,14 @@
 
       const timer = window.setTimeout(() => {
         badges.forEach((badge) => {
-          const id = badge.dataset.ruleId || badge.dataset.shopId;
-          const item = findPricedItem(id);
+          const item = findPricedItem(badge.dataset.ruleId);
           if (!item) {
             return;
           }
 
           badge.className = priceBadgeClass(item);
           badge.innerHTML = priceBadgeInner(item, currentCurrency);
-          const label = badge.dataset.shopId ? "Цена: " : "Штраф: ";
-          badge.setAttribute("aria-label", label + priceText(item, currentCurrency));
+          badge.setAttribute("aria-label", "Штраф: " + priceText(item, currentCurrency));
         });
 
         window.requestAnimationFrame(() => {
@@ -4315,6 +4443,167 @@
       if (document.fonts && document.fonts.ready) {
         document.fonts.ready.then(refreshOpenAccordions).catch(() => {});
       }
+    }
+
+    /* ==========================================================================
+       Сворачивание основных правил
+       ========================================================================== */
+    function setupRulesCollapse() {
+      const wrap = document.getElementById("rulesCollapse");
+      const grid = document.getElementById("rulesGrid");
+      const button = document.getElementById("rulesToggle");
+      if (!wrap || !grid || !button) {
+        return;
+      }
+
+      const label = button.querySelector("[data-rules-toggle-label]");
+      const cards = Array.from(grid.querySelectorAll(".rule-card:not(.rule-card--help)"));
+      const helpLink = grid.querySelector(".rule-card--help .help-link");
+      let collapsed = false;
+      let resizeTimer = 0;
+
+      function visibleCount() {
+        const template = window.getComputedStyle(grid).gridTemplateColumns;
+        const columns = template && template !== "none"
+          ? template.split(" ").filter(Boolean).length
+          : 1;
+        const rows = columns === 1 ? 3 : columns * 2;
+        return Math.max(1, Math.min(cards.length, rows));
+      }
+
+      function collapsedHeight() {
+        const last = cards[visibleCount() - 1];
+        return last ? Math.round(last.offsetTop + last.offsetHeight + 20) : 0;
+      }
+
+      function updateLabel() {
+        if (label) {
+          label.textContent = collapsed
+            ? "Показать все " + cards.length + " правил"
+            : "Свернуть правила";
+        }
+        button.setAttribute("aria-expanded", String(!collapsed));
+        if (helpLink) {
+          helpLink.tabIndex = collapsed ? -1 : 0;
+        }
+      }
+
+      function collapse() {
+        collapsed = true;
+        wrap.classList.add("is-collapsed");
+        wrap.style.maxHeight = collapsedHeight() + "px";
+        updateLabel();
+      }
+
+      function expand() {
+        collapsed = false;
+        wrap.classList.remove("is-collapsed");
+        wrap.style.maxHeight = grid.offsetHeight + 24 + "px";
+        window.setTimeout(() => {
+          if (!collapsed) {
+            wrap.style.maxHeight = "none";
+          }
+        }, 520);
+        updateLabel();
+      }
+
+      button.addEventListener("click", () => {
+        if (collapsed) {
+          expand();
+          return;
+        }
+
+        // Фиксируем текущую высоту, чтобы сворачивание шло плавно.
+        wrap.style.maxHeight = grid.offsetHeight + 24 + "px";
+        window.requestAnimationFrame(() => {
+          window.requestAnimationFrame(collapse);
+        });
+      });
+
+      window.addEventListener("resize", () => {
+        window.clearTimeout(resizeTimer);
+        resizeTimer = window.setTimeout(() => {
+          if (collapsed) {
+            wrap.style.maxHeight = collapsedHeight() + "px";
+          }
+        }, 140);
+      }, { passive: true });
+
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => {
+          if (collapsed) {
+            wrap.style.maxHeight = collapsedHeight() + "px";
+          }
+        }).catch(() => {});
+      }
+    }
+
+    /* ==========================================================================
+       Копирование шаблонов заявлений
+       ========================================================================== */
+    function setupTemplateCopy() {
+      const buttons = Array.from(document.querySelectorAll("[data-copy-template]"));
+      if (!buttons.length) {
+        return;
+      }
+
+      const announcer = document.getElementById("copyAnnouncer");
+
+      buttons.forEach((button) => {
+        const template = document.getElementById(button.dataset.copyTemplate);
+        const label = button.querySelector("[data-copy-template-label]");
+        const originalLabel = label ? label.textContent : "";
+        let resetTimer = 0;
+
+        button.addEventListener("click", () => {
+          if (!template) {
+            return;
+          }
+
+          copyText(template.textContent).then(() => {
+            if (label) {
+              label.textContent = "Скопировано";
+            }
+            button.classList.add("is-copied");
+            if (announcer) {
+              announcer.textContent = "Шаблон заявления скопирован.";
+            }
+
+            window.clearTimeout(resetTimer);
+            resetTimer = window.setTimeout(() => {
+              if (label) {
+                label.textContent = originalLabel;
+              }
+              button.classList.remove("is-copied");
+            }, 2200);
+          }).catch(() => {
+            // Если браузер запретил буфер обмена, выделяем текст для ручного копирования.
+            try {
+              const range = document.createRange();
+              range.selectNodeContents(template);
+              const selection = window.getSelection();
+              selection.removeAllRanges();
+              selection.addRange(range);
+            } catch (selectionError) {
+              /* выделение недоступно — остаётся ручное копирование */
+            }
+
+            if (label) {
+              label.textContent = "Текст выделен";
+            }
+            if (announcer) {
+              announcer.textContent = "Текст заявления выделен. Скопируйте его сочетанием Ctrl+C.";
+            }
+
+            window.clearTimeout(resetTimer);
+            resetTimer = window.setTimeout(() => {
+              if (label) {
+                label.textContent = originalLabel;
+              }
+            }, 3200);
+          });
+        });
+      });
     }
 
     /* ==========================================================================
@@ -4657,12 +4946,19 @@
        Живой статус сервера
        ========================================================================== */
     const SERVER_ADDRESS = "sitechko.aternos.me:45209";
+    const STATUS_PRIMARY = "https://api.mcstatus.io/v2/status/java/" + SERVER_ADDRESS;
+    const STATUS_FALLBACK = "https://api.mcsrvstat.us/3/" + SERVER_ADDRESS;
+    const STATUS_REFRESH_MS = 60000;
+    const STATUS_STALE_MS = 90000;
     let serverStatusLoading = false;
+    let hasServerStatus = false;
+    let lastServerCheck = 0;
 
-    function setServerStatus(state, text, players) {
+    function setServerStatus(state, text, players, checkedAt) {
       const box = document.getElementById("serverLive");
       const textElement = document.getElementById("serverLiveText");
       const playersElement = document.getElementById("serverLivePlayers");
+      const checkedElement = document.getElementById("serverLiveChecked");
 
       if (!box || !textElement || !playersElement) {
         return;
@@ -4671,6 +4967,76 @@
       box.dataset.state = state;
       textElement.textContent = text;
       playersElement.textContent = players || "";
+      if (checkedElement) {
+        checkedElement.textContent = checkedAt
+          ? "проверено в " + new Date(checkedAt).toLocaleTimeString("ru-RU", {
+              hour: "2-digit",
+              minute: "2-digit"
+            })
+          : "";
+      }
+    }
+
+    async function fetchStatusJson(url, timeoutMs) {
+      const controller = new AbortController();
+      const requestTimeout = window.setTimeout(() => controller.abort(), timeoutMs);
+
+      try {
+        const response = await fetch(url, {
+          cache: "no-store",
+          headers: { Accept: "application/json" },
+          signal: controller.signal
+        });
+
+        if (!response.ok) {
+          throw new Error("status request failed: " + response.status);
+        }
+
+        return await response.json();
+      } finally {
+        window.clearTimeout(requestTimeout);
+      }
+    }
+
+    function readStatusPlayers(data) {
+      const players = data && data.players ? data.players : {};
+      return {
+        count: typeof players.online === "number" ? players.online : null,
+        max: typeof players.max === "number" ? players.max : null
+      };
+    }
+
+    async function requestPrimaryStatus() {
+      // Параметр t сбрасывает кеш CDN и даёт свежий пинг (не старше ~минуты).
+      const data = await fetchStatusJson(STATUS_PRIMARY + "?t=" + Date.now(), 7000);
+      if (!data || typeof data.online !== "boolean") {
+        throw new Error("bad primary response");
+      }
+
+      // mcstatus.io кеширует ответ примерно на минуту: слишком старый ответ не считаем свежим.
+      if (typeof data.retrieved_at === "number" && Date.now() - data.retrieved_at > STATUS_STALE_MS) {
+        throw new Error("stale primary response");
+      }
+
+      return { isOnline: data.online, source: "mcstatus.io", ...readStatusPlayers(data) };
+    }
+
+    async function requestFallbackStatus() {
+      const data = await fetchStatusJson(STATUS_FALLBACK, 7000);
+      if (!data || typeof data.online !== "boolean") {
+        throw new Error("bad fallback response");
+      }
+
+      // mcsrvstat.us держит кеш до 5 минут. Устаревший «онлайн» не доверяем,
+      // чтобы не показывать выключенный сервер работающим.
+      const debug = data.debug || {};
+      const cachedAt = typeof debug.cachetime === "number" ? debug.cachetime * 1000 : 0;
+      const isStale = debug.cachehit && cachedAt && Date.now() - cachedAt > STATUS_STALE_MS;
+      if (isStale && data.online) {
+        throw new Error("stale fallback response");
+      }
+
+      return { isOnline: data.online, source: "mcsrvstat.us", ...readStatusPlayers(data) };
     }
 
     async function updateServerStatus() {
@@ -4680,63 +5046,62 @@
 
       const refreshButton = document.getElementById("serverRefresh");
       serverStatusLoading = true;
+      lastServerCheck = Date.now();
       if (refreshButton) {
         refreshButton.classList.add("is-spinning");
       }
-      setServerStatus("loading", "Проверяем сервер…", "");
+      // При фоновом обновлении оставляем прошлый статус, чтобы не было мигания.
+      if (!hasServerStatus) {
+        setServerStatus("loading", "Проверяем сервер…", "", 0);
+      }
 
-      const controller = new AbortController();
-      const requestTimeout = window.setTimeout(() => controller.abort(), 8000);
+      let status = null;
 
-      try {
-        const response = await fetch("https://api.mcsrvstat.us/3/" + SERVER_ADDRESS, {
-          cache: "no-store",
-          headers: { Accept: "application/json" },
-          signal: controller.signal
-        });
+      // Оба сервиса опрашиваются параллельно: если один не ответил, второй успеет быстрее.
+      const primaryRequest = requestPrimaryStatus().catch(() => null);
+      const fallbackRequest = requestFallbackStatus().catch(() => null);
 
-        if (!response.ok) {
-          throw new Error("status request failed");
-        }
+      status = await primaryRequest;
+      if (!status) {
+        status = await fallbackRequest;
+      }
 
-        const data = await response.json();
+      const checkedAt = Date.now();
+      const box = document.getElementById("serverLive");
 
-        if (data && data.online) {
-          const online = data.players && typeof data.players.online === "number"
-            ? data.players.online
-            : null;
-          const max = data.players && typeof data.players.max === "number"
-            ? data.players.max
-            : null;
-
-          if (online !== null) {
-            setServerStatus(
-              "online",
-              "Онлайн",
-              online + (max !== null ? " / " + max : "") + " игроков"
-            );
-          } else {
-            setServerStatus("online", "Онлайн", "Сервер доступен");
+      if (status && status.isOnline) {
+        const players = status.count !== null
+          ? status.count + (status.max !== null ? " / " + status.max : "") + " игроков"
+          : "Сервер доступен";
+        setServerStatus("online", "Онлайн", players, checkedAt);
+      } else if (status) {
+        setServerStatus("offline", "Офлайн", "Сервер выключен или спит", checkedAt);
+      } else {
+        setServerStatus("unknown", "Статус недоступен", "Проверьте IP вручную", checkedAt);
+        // Один повторный запрос, если оба сервиса не ответили.
+        window.setTimeout(() => {
+          if (!serverStatusLoading) {
+            updateServerStatus();
           }
-        } else {
-          setServerStatus("offline", "Офлайн", "Сервер выключен или спит");
-        }
-      } catch (error) {
-        setServerStatus("unknown", "Статус недоступен", "Проверьте IP вручную");
-      } finally {
-        window.clearTimeout(requestTimeout);
-        serverStatusLoading = false;
-        if (refreshButton) {
-          refreshButton.classList.remove("is-spinning");
-        }
+        }, 10000);
+      }
 
-        const box = document.getElementById("serverLive");
-        if (box) {
-          box.title = "Статус обновлён в " + new Date().toLocaleTimeString("ru-RU", {
-            hour: "2-digit",
-            minute: "2-digit"
-          });
-        }
+      if (status) {
+        hasServerStatus = true;
+      }
+
+      if (box) {
+        box.title = status
+          ? "Источник: " + status.source + " • проверено в " + new Date(checkedAt).toLocaleTimeString("ru-RU", {
+              hour: "2-digit",
+              minute: "2-digit"
+            })
+          : "Не удалось получить ответ от сервисов статуса";
+      }
+
+      serverStatusLoading = false;
+      if (refreshButton) {
+        refreshButton.classList.remove("is-spinning");
       }
     }
 
@@ -4746,12 +5111,18 @@
         refreshButton.addEventListener("click", updateServerStatus);
       }
 
-      // Aternos может засыпать, поэтому статус периодически обновляется.
+      // Статус обновляется раз в минуту, пока вкладка открыта.
       window.setInterval(() => {
         if (document.visibilityState === "visible") {
           updateServerStatus();
         }
-      }, 180000);
+      }, STATUS_REFRESH_MS);
+
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible" && Date.now() - lastServerCheck > STATUS_REFRESH_MS - 5000) {
+          updateServerStatus();
+        }
+      });
     }
 
     /* ==========================================================================
@@ -4796,11 +5167,12 @@
 
       renderRules();
       renderAccordions();
-      renderShop();
       renderCalcList();
       updateCurrencyControls();
       setupCurrencyControls();
       setupAccordions();
+      setupRulesCollapse();
+      setupTemplateCopy();
       setupReveals();
       setupBackToTop();
       setupCopyButton();
