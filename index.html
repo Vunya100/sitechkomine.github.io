@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Правила Minecraft-сервера SitechkoMine: 19 основных правил, команда, суд, постройки, профессии и торговля. IP sitechko.aternos.me:45209, версия 26.3. Калькулятор штрафов в аметистах и алмазах, шаблоны заявлений в суд и президенту.">
+  <meta name="description" content="Правила Minecraft-сервера SitechkoMine: 22 основных правила, команда, суд, постройки, профессии, налоги и торговля. IP sitechko.aternos.me:45209, версия 26.3. Калькулятор штрафов в аметистах и алмазах, таймер отчёта, шаблоны заявлений и поиск модов.">
   <meta name="theme-color" content="#1a1410">
   <title>SitechkoMine — Правила сервера</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231a1410'/%3E%3Cpath d='M9 6h14l3 7-10 13L6 13l3-7z' fill='%23ffb84d'/%3E%3C/svg%3E">
@@ -1466,6 +1466,48 @@
       color: var(--danger);
     }
 
+    .price-badge--ban {
+      border-color: rgba(255, 107, 107, 0.42);
+      color: #ffb3b3;
+      background: linear-gradient(135deg, rgba(255, 107, 107, 0.18), rgba(255, 107, 107, 0.08));
+      box-shadow: 0 0 18px rgba(255, 107, 107, 0.12);
+      white-space: normal;
+    }
+
+    .price-badge--ban .ban-icon {
+      flex: none;
+      width: 16px;
+      height: 16px;
+      color: var(--danger);
+    }
+
+    .price-badge--inspection {
+      border-color: rgba(93, 173, 226, 0.32);
+      color: var(--diamond-light);
+      background: rgba(93, 173, 226, 0.1);
+      white-space: normal;
+    }
+
+    .price-badge--inspection .inspection-icon {
+      flex: none;
+      width: 15px;
+      height: 15px;
+      color: var(--diamond);
+    }
+
+    .rule-card--ban {
+      border-color: rgba(255, 107, 107, 0.24);
+      background: linear-gradient(160deg, rgba(58, 31, 26, 0.94), rgba(34, 26, 19, 0.82));
+    }
+
+    .rule-card--ban::before {
+      background: linear-gradient(180deg, rgba(255, 107, 107, 0.55), rgba(255, 107, 107, 0.06));
+    }
+
+    .rule-card--ban .rule-card__number {
+      color: rgba(255, 107, 107, 0.5);
+    }
+
     /* ==========================================================================
        7. Аккордеон с дополнительными правилами
        ========================================================================== */
@@ -1950,7 +1992,643 @@
     }
 
     /* ==========================================================================
-       7.3 Калькулятор штрафов
+       7.3 Налоги за территорию и таймер отчёта
+       ========================================================================== */
+    .tax-timer {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 4px 10px;
+      margin-top: 12px;
+      padding: 9px 12px;
+      border: 1px solid rgba(255, 209, 102, 0.26);
+      border-radius: 12px;
+      background: rgba(26, 20, 16, 0.5);
+      transition: border-color 0.4s ease, background 0.4s ease, color 0.4s ease;
+    }
+
+    .tax-timer__label {
+      color: var(--text-3);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .tax-timer__value {
+      color: var(--tax-color, var(--yellow));
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      transition: color 0.4s ease;
+    }
+
+    .tax-timer__hint {
+      width: 100%;
+      color: var(--text-3);
+      font-size: 0.66rem;
+      line-height: 1.35;
+    }
+
+    .taxes-section,
+    .qa-section,
+    .mods-section {
+      padding: 0 0 clamp(60px, 8vw, 100px);
+    }
+
+    .tax-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(14px, 1.8vw, 20px);
+    }
+
+    .tax-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding: clamp(18px, 2.2vw, 24px);
+      overflow: hidden;
+      border: 1px solid rgba(255, 209, 102, 0.12);
+      border-radius: 16px;
+      background: linear-gradient(160deg, rgba(43, 32, 24, 0.9), rgba(34, 26, 19, 0.76));
+      box-shadow: var(--shadow-card);
+    }
+
+    .tax-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 209, 102, 0.42), transparent);
+    }
+
+    .tax-card--free {
+      border-color: rgba(86, 211, 100, 0.24);
+      background: linear-gradient(160deg, rgba(32, 49, 30, 0.8), rgba(34, 26, 19, 0.76));
+    }
+
+    .tax-card__head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .tax-card__icon {
+      display: grid;
+      flex: none;
+      width: 44px;
+      height: 44px;
+      place-items: center;
+      border: 2px solid rgba(255, 209, 102, 0.22);
+      border-radius: 5px;
+      color: var(--yellow);
+      background: linear-gradient(135deg, rgba(255, 159, 67, 0.2), rgba(255, 209, 102, 0.08));
+      box-shadow: inset 0 0 0 2px rgba(26, 20, 16, 0.5);
+    }
+
+    .tax-card__icon svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .tax-card--free .tax-card__icon {
+      color: #8ee89a;
+      border-color: rgba(142, 232, 154, 0.3);
+      background: rgba(86, 211, 100, 0.1);
+    }
+
+    .tax-card__title {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.3;
+    }
+
+    .tax-card__note {
+      margin: 2px 0 0;
+      color: var(--text-3);
+      font-size: 0.72rem;
+      line-height: 1.4;
+    }
+
+    .tax-card__prices {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: auto;
+    }
+
+    .tax-price {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border: 1px solid rgba(255, 209, 102, 0.12);
+      border-radius: 9px;
+      color: var(--text);
+      background: rgba(26, 20, 16, 0.4);
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      font-weight: 600;
+      transition: opacity 0.3s ease, border-color 0.3s ease;
+    }
+
+    .tax-price svg {
+      flex: none;
+      width: 16px;
+      height: 16px;
+    }
+
+    .tax-price--amethyst svg {
+      color: var(--orange);
+    }
+
+    .tax-price--diamond {
+      color: var(--diamond-light);
+    }
+
+    .tax-price--diamond svg {
+      color: var(--diamond);
+    }
+
+    html[data-currency="amethyst"] .tax-price--diamond,
+    html[data-currency="diamond"] .tax-price--amethyst {
+      opacity: 0.48;
+      border-color: rgba(255, 255, 255, 0.06);
+    }
+
+    .tax-price--free {
+      color: #8ee89a;
+      border-color: rgba(86, 211, 100, 0.22);
+      background: rgba(86, 211, 100, 0.07);
+      font-family: var(--font-body);
+    }
+
+    .tax-note {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      max-width: 720px;
+      margin: 18px auto 0;
+      color: var(--text-3);
+      font-size: 0.78rem;
+      line-height: 1.6;
+      text-align: left;
+    }
+
+    .tax-note__dot {
+      flex: none;
+      width: 7px;
+      height: 7px;
+      margin-top: 7px;
+      border-radius: 50%;
+      background: var(--orange);
+      box-shadow: 0 0 8px rgba(255, 159, 67, 0.5);
+    }
+
+    .tax-note a {
+      color: var(--yellow);
+      text-decoration: none;
+      border-bottom: 1px dashed rgba(255, 209, 102, 0.4);
+    }
+
+    .tax-note a:hover {
+      border-bottom-style: solid;
+    }
+
+    /* ==========================================================================
+       7.4 Вопросы и ответы
+       ========================================================================== */
+    .qa-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 900px;
+      margin-inline: auto;
+    }
+
+    .qa-item {
+      border: 1px solid rgba(255, 209, 102, 0.12);
+      border-radius: 14px;
+      background: linear-gradient(160deg, rgba(43, 32, 24, 0.82), rgba(34, 26, 19, 0.7));
+      box-shadow: var(--shadow-card);
+      transition: border-color var(--transition), background var(--transition);
+    }
+
+    .qa-item:hover {
+      border-color: rgba(255, 209, 102, 0.26);
+    }
+
+    .qa-item[open] {
+      border-color: rgba(255, 209, 102, 0.3);
+      background: linear-gradient(160deg, rgba(48, 35, 25, 0.9), rgba(34, 26, 19, 0.78));
+    }
+
+    .qa-item summary {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 16px 18px;
+      color: var(--text);
+      font-size: 0.94rem;
+      font-weight: 700;
+      line-height: 1.45;
+      list-style: none;
+      cursor: pointer;
+    }
+
+    .qa-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .qa-item summary:focus-visible {
+      outline: 2px solid var(--yellow);
+      outline-offset: 3px;
+      border-radius: 12px;
+    }
+
+    .qa-item__q {
+      flex: 1;
+    }
+
+    .qa-item__toggle {
+      position: relative;
+      flex: none;
+      width: 22px;
+      height: 22px;
+      margin-top: 1px;
+      border: 1px solid rgba(255, 209, 102, 0.28);
+      border-radius: 6px;
+      background: rgba(255, 209, 102, 0.06);
+    }
+
+    .qa-item__toggle::before,
+    .qa-item__toggle::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 10px;
+      height: 2px;
+      background: var(--yellow);
+      transform: translate(-50%, -50%);
+      transition: transform var(--transition), opacity var(--transition);
+    }
+
+    .qa-item__toggle::after {
+      transform: translate(-50%, -50%) rotate(90deg);
+    }
+
+    .qa-item[open] .qa-item__toggle::after {
+      transform: translate(-50%, -50%) rotate(0deg);
+      opacity: 0;
+    }
+
+    .qa-item__a {
+      padding: 0 18px 18px 18px;
+      color: var(--text-2);
+      font-size: 0.86rem;
+      line-height: 1.7;
+    }
+
+    .qa-item__a p {
+      margin: 0 0 9px;
+    }
+
+    .qa-item__a p:last-child {
+      margin-bottom: 0;
+    }
+
+    .qa-item__a a {
+      color: var(--yellow);
+      text-decoration: none;
+      border-bottom: 1px dashed rgba(255, 209, 102, 0.4);
+      overflow-wrap: anywhere;
+    }
+
+    .qa-item__a a:hover {
+      border-bottom-style: solid;
+    }
+
+    .qa-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .qa-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 11px;
+      border: 1px solid rgba(255, 209, 102, 0.24);
+      border-radius: 8px;
+      color: var(--yellow) !important;
+      background: rgba(255, 209, 102, 0.06);
+      font-family: var(--font-body);
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-decoration: none !important;
+      border-bottom: 1px solid rgba(255, 209, 102, 0.24) !important;
+      transition: background var(--transition), border-color var(--transition), transform var(--transition);
+    }
+
+    .qa-link:hover {
+      border-color: rgba(255, 209, 102, 0.48) !important;
+      background: rgba(255, 209, 102, 0.12);
+      transform: translateY(-1px);
+    }
+
+    .qa-link svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    /* ==========================================================================
+       7.5 Поиск модов и текстур-паков
+       ========================================================================== */
+    .mods-panel {
+      max-width: 1020px;
+      margin-inline: auto;
+      padding: clamp(18px, 2.4vw, 26px);
+      border: 1px solid rgba(255, 209, 102, 0.14);
+      border-radius: 18px;
+      background: linear-gradient(160deg, rgba(43, 32, 24, 0.9), rgba(34, 26, 19, 0.76));
+      box-shadow: var(--shadow-card);
+    }
+
+    .mods-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .mods-search {
+      position: relative;
+      flex: 1 1 280px;
+      min-width: 0;
+    }
+
+    .mods-search svg {
+      position: absolute;
+      top: 50%;
+      left: 13px;
+      width: 18px;
+      height: 18px;
+      color: var(--text-3);
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+
+    .mods-search input {
+      width: 100%;
+      height: 100%;
+      min-height: 46px;
+      padding: 11px 13px 11px 40px;
+      border: 1px solid rgba(255, 209, 102, 0.18);
+      border-radius: 11px;
+      color: var(--text);
+      background: rgba(26, 20, 16, 0.55);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color var(--transition), background var(--transition);
+    }
+
+    .mods-search input::placeholder {
+      color: var(--text-3);
+    }
+
+    .mods-search input:focus {
+      border-color: rgba(255, 209, 102, 0.52);
+      background: rgba(26, 20, 16, 0.8);
+    }
+
+    .mods-types {
+      display: inline-flex;
+      flex: none;
+      padding: 4px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 11px;
+      background: rgba(26, 20, 16, 0.5);
+    }
+
+    .mods-type {
+      padding: 8px 13px;
+      border: 0;
+      border-radius: 8px;
+      color: var(--text-3);
+      background: transparent;
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: color var(--transition), background var(--transition);
+    }
+
+    .mods-type:hover {
+      color: var(--text);
+    }
+
+    .mods-type.is-active {
+      color: #241b12;
+      background: var(--gradient-main);
+    }
+
+    .mods-search-btn {
+      flex: none;
+      min-height: 46px;
+      padding: 10px 18px;
+      border: 1px solid rgba(255, 224, 138, 0.5);
+      border-radius: 10px;
+      color: #241b12;
+      background: var(--gradient-main);
+      font-family: var(--font-body);
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #a35f1f;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.2s ease;
+    }
+
+    .mods-search-btn:hover {
+      filter: brightness(1.06);
+    }
+
+    .mods-search-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #a35f1f;
+    }
+
+    .mods-hint {
+      margin: 12px 0 0;
+      color: var(--text-3);
+      font-size: 0.74rem;
+      line-height: 1.55;
+    }
+
+    .mods-status {
+      margin: 16px 0 0;
+      padding: 11px 14px;
+      border: 1px solid rgba(255, 209, 102, 0.14);
+      border-radius: 10px;
+      color: var(--text-2);
+      background: rgba(26, 20, 16, 0.4);
+      font-size: 0.8rem;
+      line-height: 1.5;
+    }
+
+    .mods-status[data-state="error"] {
+      border-color: rgba(255, 107, 107, 0.3);
+      color: #ffb3b3;
+      background: rgba(255, 107, 107, 0.07);
+    }
+
+    .mods-status[data-state="loading"] {
+      border-color: rgba(255, 209, 102, 0.3);
+      color: var(--yellow);
+    }
+
+    .mods-results {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .mod-card {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 13px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      background: rgba(26, 20, 16, 0.46);
+      text-decoration: none;
+      color: inherit;
+      transition: border-color var(--transition), background var(--transition), transform var(--transition);
+    }
+
+    .mod-card:hover {
+      border-color: rgba(255, 209, 102, 0.34);
+      background: rgba(38, 28, 21, 0.8);
+      transform: translateY(-2px);
+    }
+
+    .mod-card__top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .mod-card__icon {
+      flex: none;
+      width: 40px;
+      height: 40px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      object-fit: cover;
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .mod-card__titles {
+      min-width: 0;
+    }
+
+    .mod-card__title {
+      display: block;
+      overflow: hidden;
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 700;
+      line-height: 1.3;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .mod-card__author {
+      display: block;
+      overflow: hidden;
+      color: var(--text-3);
+      font-size: 0.68rem;
+      line-height: 1.3;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .mod-card__desc {
+      display: -webkit-box;
+      overflow: hidden;
+      margin: 0;
+      color: var(--text-2);
+      font-size: 0.74rem;
+      line-height: 1.45;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 3;
+    }
+
+    .mod-card__meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 4px;
+    }
+
+    .mod-card__downloads {
+      color: var(--text-3);
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+    }
+
+    .mod-badge {
+      display: inline-flex;
+      flex: none;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 7px;
+      border: 1px solid transparent;
+      border-radius: 5px;
+      font-family: var(--font-body);
+      font-size: 0.62rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      line-height: 1.3;
+      white-space: nowrap;
+    }
+
+    .mod-badge--allowed {
+      border-color: rgba(86, 211, 100, 0.3);
+      color: #8ee89a;
+      background: rgba(86, 211, 100, 0.09);
+    }
+
+    .mod-badge--forbidden {
+      border-color: rgba(255, 107, 107, 0.34);
+      color: #ffb3b3;
+      background: rgba(255, 107, 107, 0.1);
+    }
+
+    .mod-badge--check {
+      border-color: rgba(255, 217, 61, 0.3);
+      color: var(--warning);
+      background: rgba(255, 217, 61, 0.08);
+    }
+
+    .mods-disclaimer {
+      margin: 14px 0 0;
+      color: var(--text-3);
+      font-size: 0.7rem;
+      line-height: 1.55;
+    }
+
+    /* ==========================================================================
+       7.6 Калькулятор штрафов
        ========================================================================== */
     .calc-trigger {
       color: var(--yellow);
@@ -2290,6 +2968,294 @@
       background: rgba(255, 209, 102, 0.08);
     }
 
+    .calc-total__head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 2px;
+    }
+
+    .calc-mode {
+      display: inline-flex;
+      flex: none;
+      padding: 3px;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 8px;
+      background: rgba(26, 20, 16, 0.5);
+    }
+
+    .calc-mode__btn {
+      padding: 5px 9px;
+      border: 0;
+      border-radius: 6px;
+      color: var(--text-3);
+      background: transparent;
+      font-family: var(--font-body);
+      font-size: 0.66rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: color var(--transition), background var(--transition);
+    }
+
+    .calc-mode__btn:hover {
+      color: var(--text);
+    }
+
+    .calc-mode__btn.is-active {
+      color: #241b12;
+      background: var(--gradient-main);
+    }
+
+    .accordion__salary {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      margin: 0 0 13px;
+      padding: 10px 12px;
+      border: 1px solid rgba(93, 173, 226, 0.24);
+      border-radius: 10px;
+      color: var(--diamond-light);
+      background: rgba(93, 173, 226, 0.07);
+      font-size: 0.78rem;
+      line-height: 1.5;
+    }
+
+    .accordion__salary svg {
+      flex: none;
+      width: 17px;
+      height: 17px;
+      margin-top: 1px;
+      color: var(--diamond);
+    }
+
+    .accordion__salary strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    /* ==========================================================================
+       7.7 Навигация по сайту
+       ========================================================================== */
+    .site-nav {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 90;
+      display: flex;
+      width: min(284px, 84vw);
+      flex-direction: column;
+      gap: 4px;
+      padding: 18px 14px calc(18px + env(safe-area-inset-bottom));
+      overflow-y: auto;
+      border-right: 1px solid rgba(255, 209, 102, 0.16);
+      background: linear-gradient(165deg, rgba(34, 26, 19, 0.98), rgba(26, 20, 16, 0.99));
+      box-shadow: 24px 0 60px rgba(0, 0, 0, 0.45);
+      transform: translateX(-105%);
+      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .site-nav.is-open {
+      transform: translateX(0);
+    }
+
+    .site-nav__head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      padding: 0 6px 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .site-nav__title {
+      color: var(--text);
+      font-family: var(--font-display);
+      font-size: 0.56rem;
+      line-height: 1.5;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .site-nav__close {
+      display: grid;
+      flex: none;
+      width: 32px;
+      height: 32px;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      color: var(--text-2);
+      background: rgba(255, 255, 255, 0.04);
+      font-size: 1.1rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .site-nav__item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 10px;
+      border: 1px solid transparent;
+      border-radius: 9px;
+      color: var(--text-2);
+      font-size: 0.8rem;
+      font-weight: 600;
+      line-height: 1.25;
+      text-decoration: none;
+      transition: color var(--transition), background var(--transition), border-color var(--transition);
+    }
+
+    .site-nav__item svg {
+      flex: none;
+      width: 18px;
+      height: 18px;
+      color: var(--text-3);
+      transition: color var(--transition);
+    }
+
+    .site-nav__item:hover {
+      color: var(--text);
+      background: rgba(255, 209, 102, 0.06);
+    }
+
+    .site-nav__item.is-active {
+      border-color: rgba(255, 209, 102, 0.24);
+      color: var(--yellow);
+      background: rgba(255, 209, 102, 0.1);
+    }
+
+    .site-nav__item.is-active svg {
+      color: var(--yellow);
+    }
+
+    .site-nav__label {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .nav-toggle {
+      position: fixed;
+      bottom: calc(18px + env(safe-area-inset-bottom));
+      left: 14px;
+      z-index: 80;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 13px;
+      border: 1px solid rgba(255, 209, 102, 0.32);
+      border-radius: 10px;
+      color: var(--yellow);
+      background: rgba(34, 26, 19, 0.94);
+      font-family: var(--font-body);
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    }
+
+    .nav-toggle svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    .nav-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 85;
+      background: rgba(12, 9, 7, 0.62);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+    }
+
+    .nav-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    body.nav-open {
+      overflow: hidden;
+    }
+
+    @media (min-width: 1100px) {
+      body {
+        padding-left: 64px;
+      }
+
+      .nav-toggle,
+      .nav-backdrop {
+        display: none;
+      }
+
+      .site-nav {
+        top: 50%;
+        bottom: auto;
+        left: 14px;
+        width: 60px;
+        max-height: 82vh;
+        padding: 8px;
+        overflow: visible;
+        border: 1px solid rgba(255, 209, 102, 0.16);
+        border-radius: 15px;
+        background: rgba(34, 26, 19, 0.92);
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.38);
+        -webkit-backdrop-filter: blur(14px);
+        backdrop-filter: blur(14px);
+        transform: translateY(-50%);
+      }
+
+      .site-nav.is-open {
+        transform: translateY(-50%);
+      }
+
+      .site-nav__head {
+        display: none;
+      }
+
+      .site-nav__item {
+        justify-content: center;
+        padding: 10px 0;
+      }
+
+      .site-nav__item svg {
+        width: 20px;
+        height: 20px;
+      }
+
+      .site-nav__label {
+        display: none;
+      }
+    }
+
+    @media (min-width: 1600px) {
+      body {
+        padding-left: 212px;
+      }
+
+      .site-nav {
+        left: 18px;
+        width: 194px;
+        padding: 12px 10px;
+      }
+
+      .site-nav__item {
+        justify-content: flex-start;
+        gap: 11px;
+        padding: 9px 10px;
+      }
+
+      .site-nav__label {
+        display: inline;
+      }
+    }
+
     /* ==========================================================================
        8. Футер и кнопка «Наверх»
        ========================================================================== */
@@ -2519,6 +3485,10 @@
       .rules-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
+
+      .mods-results {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
     }
 
     @media (max-width: 768px) {
@@ -2550,6 +3520,18 @@
 
       .forms-grid {
         grid-template-columns: 1fr;
+      }
+
+      .tax-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .mods-results {
+        grid-template-columns: 1fr;
+      }
+
+      .mods-search-btn {
+        flex: 1 1 100%;
       }
 
       .rule-card {
@@ -2626,6 +3608,42 @@
 
       .extra-rule .price-badge {
         margin-left: 18px;
+      }
+
+      .tax-timer {
+        width: 100%;
+      }
+
+      .tax-timer__value {
+        font-size: 0.84rem;
+      }
+
+      .mods-controls {
+        flex-direction: column;
+      }
+
+      .mods-types {
+        justify-content: stretch;
+      }
+
+      .mods-type {
+        flex: 1;
+      }
+
+      .qa-item summary {
+        padding: 14px 15px;
+        font-size: 0.88rem;
+      }
+
+      .qa-item__a {
+        padding: 0 15px 16px;
+        font-size: 0.82rem;
+      }
+
+      .calc-total__head {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 6px;
       }
 
       .calc-overlay {
@@ -2939,6 +3957,32 @@
       <path d="M11 8h2v7h-2zM11 17h2v2h-2z" fill="#241b12"/>
     </symbol>
 
+    <symbol id="icon-ban" viewBox="0 0 24 24">
+      <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 3a7 7 0 0 1 4.2 1.4L6.4 16.2A7 7 0 0 1 12 5Zm0 14a7 7 0 0 1-4.2-1.4L17.6 7.8A7 7 0 0 1 12 19Z" fill="currentColor"/>
+    </symbol>
+
+    <symbol id="icon-inspection" viewBox="0 0 24 24">
+      <path d="M10 2a8 8 0 1 0 4.9 14.3l5 5 1.4-1.4-5-5A8 8 0 0 0 10 2Zm0 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10Z" fill="currentColor"/>
+      <path d="M9 6h2v4H9zM9 11h2v2H9z" fill="#241b12"/>
+    </symbol>
+
+    <symbol id="icon-home" viewBox="0 0 24 24">
+      <path d="M12 2 2 11h3v10h6v-6h2v6h6V11h3L12 2Z" fill="currentColor"/>
+    </symbol>
+
+    <symbol id="icon-help" viewBox="0 0 24 24">
+      <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm.1 15.8a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6Zm1.9-5.1c-.8.6-1.1 1-1.1 1.8v.3h-1.8v-.5c0-1.4.5-2.1 1.6-2.9.8-.6 1.1-1 1.1-1.7 0-.8-.6-1.3-1.5-1.3s-1.6.6-1.7 1.6H8.7c.1-2 1.5-3.3 3.7-3.3 2.1 0 3.5 1.2 3.5 2.9 0 1.3-.6 2.1-1.9 3.1Z" fill="currentColor"/>
+    </symbol>
+
+    <symbol id="icon-search" viewBox="0 0 24 24">
+      <path d="M10 2a8 8 0 1 0 4.9 14.3l5 5 1.4-1.4-5-5A8 8 0 0 0 10 2Zm0 2.5a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11Z" fill="currentColor"/>
+    </symbol>
+
+    <symbol id="icon-tax" viewBox="0 0 24 24">
+      <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 2.5a7.5 7.5 0 1 1 0 15 7.5 7.5 0 0 1 0-15Z" fill="currentColor"/>
+      <path d="M12 6h1.5v1.2c1.5.2 2.4 1.1 2.5 2.4h-1.8c-.1-.6-.6-1-1.4-1-.8 0-1.3.3-1.3.8 0 .5.4.7 1.6 1 1.9.4 2.9 1 2.9 2.5 0 1.3-1 2.2-2.5 2.4V18H12v-1.2c-1.6-.2-2.5-1.1-2.7-2.4h1.8c.2.6.7 1 1.6 1 .9 0 1.4-.4 1.4-.9 0-.5-.4-.8-1.6-1.1-1.8-.4-2.8-1-2.8-2.4 0-1.3 1-2.1 2.3-2.4V6Z" fill="currentColor"/>
+    </symbol>
+
     <symbol id="icon-crown" viewBox="0 0 24 24">
       <path d="m3 7 4 4 5-7 5 7 4-4-2 12H5L3 7Z" fill="currentColor"/>
       <path d="M6 20h12v2H6z" fill="currentColor" opacity=".55"/>
@@ -3015,6 +4059,60 @@
   <div class="particles" id="particles" aria-hidden="true"></div>
 
   <!-- ==========================================================================
+       Навигация по сайту
+       ========================================================================== -->
+  <nav class="site-nav" id="siteNav" aria-label="Навигация по сайту">
+    <div class="site-nav__head">
+      <span class="site-nav__title">SitechkoMine<br>Навигация</span>
+      <button class="site-nav__close" id="siteNavClose" type="button" aria-label="Закрыть навигацию">×</button>
+    </div>
+
+    <a class="site-nav__item" href="#top" data-nav-target="top">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-home"></use></svg>
+      <span class="site-nav__label">Главная</span>
+    </a>
+    <a class="site-nav__item" href="#server" data-nav-target="server">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-server"></use></svg>
+      <span class="site-nav__label">Сервер и IP</span>
+    </a>
+    <a class="site-nav__item" href="#rules" data-nav-target="rules">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-warning"></use></svg>
+      <span class="site-nav__label">Правила</span>
+    </a>
+    <a class="site-nav__item" href="#team" data-nav-target="team">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-shield"></use></svg>
+      <span class="site-nav__label">Команда и суд</span>
+    </a>
+    <a class="site-nav__item" href="#jobs" data-nav-target="jobs">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-pickaxe"></use></svg>
+      <span class="site-nav__label">Профессии</span>
+    </a>
+    <a class="site-nav__item" href="#taxes" data-nav-target="taxes">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-tax"></use></svg>
+      <span class="site-nav__label">Налоги</span>
+    </a>
+    <a class="site-nav__item" href="#forms" data-nav-target="forms">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-gavel"></use></svg>
+      <span class="site-nav__label">Заявления</span>
+    </a>
+    <a class="site-nav__item" href="#qa" data-nav-target="qa">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-help"></use></svg>
+      <span class="site-nav__label">Вопросы и ответы</span>
+    </a>
+    <a class="site-nav__item" href="#mods" data-nav-target="mods">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-search"></use></svg>
+      <span class="site-nav__label">Моды и текстуры</span>
+    </a>
+  </nav>
+
+  <div class="nav-backdrop" id="navBackdrop" aria-hidden="true"></div>
+
+  <button class="nav-toggle" id="navToggle" type="button" aria-controls="siteNav" aria-expanded="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-home"></use></svg>
+    Разделы
+  </button>
+
+  <!-- ==========================================================================
        Шапка / Hero
        ========================================================================== -->
   <header class="hero" id="top">
@@ -3071,8 +4169,8 @@
       </div>
 
       <div class="hero__stats" aria-label="Кратко о сервере">
-        <span class="hero__stat"><strong>19</strong> правил</span>
-        <span class="hero__stat"><strong>11</strong> разделов</span>
+        <span class="hero__stat"><strong>22</strong> правила</span>
+        <span class="hero__stat"><strong>14</strong> разделов</span>
         <span class="hero__stat"><strong>2</strong> валюты</span>
       </div>
     </div>
@@ -3130,6 +4228,12 @@
           <div class="server-panel__main">
             <h2 class="server-panel__eyebrow" id="server-heading">Сервер SitechkoMine</h2>
             <p class="server-address">sitechko.aternos.me:45209</p>
+
+            <div class="tax-timer" id="taxTimer" role="timer" aria-live="off">
+              <span class="tax-timer__label">До отчёта по налогам</span>
+              <strong class="tax-timer__value" id="taxTimerValue">считаем…</strong>
+              <span class="tax-timer__hint">каждую субботу до 23:59 • <a href="#taxes" style="color: inherit;">условия налогов</a></span>
+            </div>
 
             <div class="server-live" id="serverLive" data-state="loading" role="status" aria-live="polite">
               <span class="server-live__dot" aria-hidden="true"></span>
@@ -3203,12 +4307,12 @@
       <div class="container">
         <div class="section-heading reveal">
           <span class="section-heading__kicker">Основные правила</span>
-          <h2 id="rules-heading">Девятнадцать правил уютного сервера</h2>
+          <h2 id="rules-heading">Двадцать два правила уютного сервера</h2>
           <p>Коротко, по делу и с уважением к каждому игроку. IC — всё, что происходит внутри игрового мира. Штрафы указаны в выбранной валюте, а несколько нарушений можно сложить в калькуляторе.</p>
         </div>
 
         <div class="rules-toolbar reveal">
-          <span class="rules-toolbar__label"><strong>19</strong> правил сервера</span>
+          <span class="rules-toolbar__label"><strong>22</strong> правила сервера</span>
           <button class="rules-toggle" id="rulesToggle" type="button" aria-expanded="true" aria-controls="rulesCollapse">
             <span data-rules-toggle-label>Свернуть правила</span>
             <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-chevron"></use></svg>
@@ -3224,7 +4328,7 @@
     <!-- ==========================================================================
          Дополнительные правила в аккордеоне
          ========================================================================== -->
-    <section class="extra-section" aria-labelledby="extra-heading">
+    <section class="extra-section" id="team" aria-labelledby="extra-heading">
       <div class="container">
         <div class="section-heading reveal">
           <span class="section-heading__kicker">Дополнительно</span>
@@ -3239,7 +4343,7 @@
     <!-- ==========================================================================
          Работы на сервере
          ========================================================================== -->
-    <section class="jobs-section" aria-labelledby="jobs-heading">
+    <section class="jobs-section" id="jobs" aria-labelledby="jobs-heading">
       <div class="container">
         <div class="section-heading reveal">
           <span class="section-heading__kicker">Работы</span>
@@ -3248,6 +4352,88 @@
         </div>
 
         <div class="accordion-list" id="jobsList"></div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         Налоги за территорию
+         ========================================================================== -->
+    <section class="taxes-section" id="taxes" aria-labelledby="taxes-heading">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-heading__kicker">Налоги</span>
+          <h2 id="taxes-heading">Оплата налогов за территорию</h2>
+          <p>Налог платится каждую субботу до 23:59 по времени сервера. Таймер отчёта всегда виден рядом с IP, а цены указаны сразу в двух валютах.</p>
+        </div>
+
+        <div class="tax-grid">
+          <article class="tax-card reveal">
+            <div class="tax-card__head">
+              <span class="tax-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><use href="#icon-home"></use></svg>
+              </span>
+              <div>
+                <h3 class="tax-card__title">Дом</h3>
+                <p class="tax-card__note">Один дом или жилой участок</p>
+              </div>
+            </div>
+            <div class="tax-card__prices">
+              <span class="tax-price tax-price--amethyst">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-amethyst"></use></svg>
+                8 аметистов
+              </span>
+              <span class="tax-price tax-price--diamond">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-diamond"></use></svg>
+                16 алмазов
+              </span>
+            </div>
+          </article>
+
+          <article class="tax-card reveal" style="--reveal-delay:70ms">
+            <div class="tax-card__head">
+              <span class="tax-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><use href="#icon-store"></use></svg>
+              </span>
+              <div>
+                <h3 class="tax-card__title">Магазин</h3>
+                <p class="tax-card__note">Торговая точка или лавка</p>
+              </div>
+            </div>
+            <div class="tax-card__prices">
+              <span class="tax-price tax-price--amethyst">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-amethyst"></use></svg>
+                10 аметистов
+              </span>
+              <span class="tax-price tax-price--diamond">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-diamond"></use></svg>
+                20 алмазов
+              </span>
+            </div>
+          </article>
+
+          <article class="tax-card tax-card--free reveal" style="--reveal-delay:140ms">
+            <div class="tax-card__head">
+              <span class="tax-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><use href="#icon-wheat"></use></svg>
+              </span>
+              <div>
+                <h3 class="tax-card__title">Общественные фермы</h3>
+                <p class="tax-card__note">Поля, фермы и шахты для всех игроков</p>
+              </div>
+            </div>
+            <div class="tax-card__prices">
+              <span class="tax-price tax-price--free">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-wheat"></use></svg>
+                Бесплатно
+              </span>
+            </div>
+          </article>
+        </div>
+
+        <p class="tax-note">
+          <span class="tax-note__dot" aria-hidden="true"></span>
+          <span>Не успели оплатить до субботы — налог всё равно нужно внести, а просрочка может привести к проверке территории. Вопросы по начислению задавайте президенту или заместителю, а спорные ситуации — через <a href="#forms">заявление в суд</a>.</span>
+        </p>
       </div>
     </section>
 
@@ -3360,6 +4546,157 @@ FlameRaper
         </div>
       </div>
     </section>
+    <!-- ==========================================================================
+         Вопросы и ответы
+         ========================================================================== -->
+    <section class="qa-section" id="qa" aria-labelledby="qa-heading">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-heading__kicker">Q/A</span>
+          <h2 id="qa-heading">Частые вопросы</h2>
+          <p>Короткие ответы для новых игроков: как скачать игру, зайти на сервер, оплатить налоги и подать заявление.</p>
+        </div>
+
+        <div class="qa-list">
+          <details class="qa-item reveal" open>
+            <summary>
+              <span class="qa-item__q">Как скачать Майнкрафт на телефоне?</span>
+              <span class="qa-item__toggle" aria-hidden="true"></span>
+            </summary>
+            <div class="qa-item__a">
+              <p>Для этого надо скачать лаунчер StarLink.</p>
+              <p>Актуальный APK StarLink администрация выдаёт в MAX — публичного зеркала у нас нет. Если StarLink не подходит, на Android можно играть через PojavLauncher. После установки войдите в аккаунт Microsoft и добавьте сервер <strong>sitechko.aternos.me:45209</strong>. На iPhone удобного Java-лаунчера нет — для сервера понадобится ПК.</p>
+              <div class="qa-links">
+                <a class="qa-link" href="#team">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-shield"></use></svg>
+                  StarLink у администрации
+                </a>
+                <a class="qa-link" href="https://github.com/PojavLauncherTeam/PojavLauncher/releases/latest" target="_blank" rel="noopener noreferrer">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow-down"></use></svg>
+                  PojavLauncher (Android)
+                </a>
+                <a class="qa-link" href="https://www.minecraft.net/ru-ru/download" target="_blank" rel="noopener noreferrer">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-server"></use></svg>
+                  Официальный Minecraft (ПК)
+                </a>
+              </div>
+            </div>
+          </details>
+
+          <details class="qa-item reveal">
+            <summary>
+              <span class="qa-item__q">Как зайти на сервер SitechkoMine?</span>
+              <span class="qa-item__toggle" aria-hidden="true"></span>
+            </summary>
+            <div class="qa-item__a">
+              <p>Откройте Minecraft, выберите «Сетевая игра» → «Добавить сервер» и введите адрес <strong>sitechko.aternos.me:45209</strong>. Версия сервера — <strong>26.3</strong>.</p>
+              <p>Если сервер не отвечает, проверьте статус рядом с IP: Aternos может уходить в сон, когда на нём нет игроков.</p>
+            </div>
+          </details>
+
+          <details class="qa-item reveal">
+            <summary>
+              <span class="qa-item__q">Сервер показывает «Офлайн». Что делать?</span>
+              <span class="qa-item__toggle" aria-hidden="true"></span>
+            </summary>
+            <div class="qa-item__a">
+              <p>Сервер работает на Aternos и засыпает без игроков. Откройте панель Aternos, запустите сервер и подождите пару минут — статус на сайте обновится сам.</p>
+              <p>Если статус на сайте не меняется, нажмите кнопку обновления рядом с ним. Иногда публичные API отвечают с задержкой.</p>
+            </div>
+          </details>
+
+          <details class="qa-item reveal">
+            <summary>
+              <span class="qa-item__q">Как оплатить налог за территорию?</span>
+              <span class="qa-item__toggle" aria-hidden="true"></span>
+            </summary>
+            <div class="qa-item__a">
+              <p>Налог платится каждую субботу до 23:59. Дом — <strong>8 аметистов</strong> или <strong>16 алмазов</strong>, магазин — <strong>10 аметистов</strong> или <strong>20 алмазов</strong>. Общественные фермы бесплатны.</p>
+              <p>Передайте валюту президенту или заместителю и укажите, за какую территорию оплата. Таймер до отчёта виден рядом с IP сервера.</p>
+            </div>
+          </details>
+
+          <details class="qa-item reveal">
+            <summary>
+              <span class="qa-item__q">Как подать заявление в суд или президенту?</span>
+              <span class="qa-item__toggle" aria-hidden="true"></span>
+            </summary>
+            <div class="qa-item__a">
+              <p>В разделе «Заявления» есть готовые шаблоны. Скопируйте текст, замените значения в квадратных скобках, приложите скриншоты или видео и передайте адресату.</p>
+              <p>Для суда указывайте нарушенное правило и требования, для президента — тему обращения и что уже было сделано.</p>
+            </div>
+          </details>
+
+          <details class="qa-item reveal">
+            <summary>
+              <span class="qa-item__q">Какие моды и текстур-паки запрещены?</span>
+              <span class="qa-item__toggle" aria-hidden="true"></span>
+            </summary>
+            <div class="qa-item__a">
+              <p>Запрещены читы, X-Ray, киллаура, автокликеры, ESP, полёт и любые моды, дающие преимущество в бою или добыче. Разрешены оптимизационные моды, миникарта без сущностей, шейдеры и косметические текстур-паки.</p>
+              <p>Проверьте конкретный мод через поиск ниже: он покажет предупреждение, если название похоже на запрещённое. Финальное решение всегда за администрацией.</p>
+            </div>
+          </details>
+
+          <details class="qa-item reveal">
+            <summary>
+              <span class="qa-item__q">Как стать судьёй или получить профессию?</span>
+              <span class="qa-item__toggle" aria-hidden="true"></span>
+            </summary>
+            <div class="qa-item__a">
+              <p>Напишите президенту или заместителю, укажите желаемую профессию и опыт. Судья получает <strong>1 стак алмазов</strong> или <strong>2 стака аметистов</strong> за заседание и обязан соблюдать правила суда.</p>
+            </div>
+          </details>
+
+          <details class="qa-item reveal">
+            <summary>
+              <span class="qa-item__q">Где искать моды и текстур-паки?</span>
+              <span class="qa-item__toggle" aria-hidden="true"></span>
+            </summary>
+            <div class="qa-item__a">
+              <p>Ниже есть живой поиск по базе Modrinth. Введите название, выберите «Моды» или «Текстур-паки» и откройте карточку. Сайт не хранит готовый список модов — поиск всегда идёт по актуальной базе.</p>
+              <p>Скачивайте файлы только со страницы проекта и проверяйте версию игры перед установкой.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         Поиск модов и текстур-паков
+         ========================================================================== -->
+    <section class="mods-section" id="mods" aria-labelledby="mods-heading">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-heading__kicker">Моды</span>
+          <h2 id="mods-heading">Разрешённые и запрещённые моды</h2>
+          <p>Живой поиск по Modrinth: введите название мода или текстур-пака и проверьте, нет ли его в чёрном списке.</p>
+        </div>
+
+        <div class="mods-panel reveal">
+          <form class="mods-controls" id="modSearchForm" role="search">
+            <div class="mods-search">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-search"></use></svg>
+              <input id="modSearchInput" type="search" placeholder="Например: sodium, xray, shaders…" autocomplete="off" spellcheck="false" aria-label="Поиск модов или текстур-паков">
+            </div>
+            <div class="mods-types" role="group" aria-label="Тип контента">
+              <button class="mods-type is-active" type="button" data-mod-type="mod" aria-pressed="true">Моды</button>
+              <button class="mods-type" type="button" data-mod-type="resourcepack" aria-pressed="false">Текстур-паки</button>
+            </div>
+            <button class="mods-search-btn" type="submit">Найти</button>
+          </form>
+
+          <p class="mods-hint">Поиск идёт по открытой базе Modrinth. Сайт не загружает список заранее — результаты появляются только после запроса.</p>
+
+          <div class="mods-status" id="modsStatus" data-state="idle" role="status" aria-live="polite">
+            Введите название мода или текстур-пака, чтобы начать поиск.
+          </div>
+          <div class="mods-results" id="modsResults"></div>
+
+          <p class="mods-disclaimer">Автоматическая проверка ищет запрещённые слова в названии и описании. Она не заменяет решение администрации: спорный мод могут проверить вручную.</p>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- ==========================================================================
@@ -3398,7 +4735,13 @@ FlameRaper
 
       <div class="calc-summary">
         <div class="calc-total">
-          <span class="calc-total__label">Итого штраф</span>
+          <div class="calc-total__head">
+            <span class="calc-total__label">Итого штраф</span>
+            <div class="calc-mode" role="group" aria-label="Формат итоговой суммы">
+              <button class="calc-mode__btn is-active" type="button" data-calc-mode="stack" aria-pressed="true">В стаках</button>
+              <button class="calc-mode__btn" type="button" data-calc-mode="plain" aria-pressed="false">Обычно</button>
+            </div>
+          </div>
           <strong class="calc-total__value" id="calcTotal" aria-live="polite">0 аметистов</strong>
         </div>
         <div class="calc-split">
@@ -3597,6 +4940,32 @@ FlameRaper
         type: "stack",
         note: "Если стороны не договорились об ином.",
         price: { amethyst: "1 стак", diamond: "2 стака" }
+      },
+      {
+        id: 20,
+        section: "main",
+        text: "Не красть из чужих сундуков, бочек и других блоков хранения.",
+        type: "stack",
+        note: "Украденное возвращается владельцу, а вор платит штраф.",
+        price: { amethyst: "1 стак", diamond: "2 стака" }
+      },
+      {
+        id: 21,
+        section: "main",
+        text: "Не использовать читы, автокликеры и запрещённые моды. За читы — постоянный бан без разбана.",
+        type: "ban",
+        extra: "Бан навсегда",
+        note: "Решение о бане принимает администрация, апелляция — через заявление президенту.",
+        price: { amethyst: "Бан", diamond: "Бан" }
+      },
+      {
+        id: 22,
+        section: "main",
+        text: "По требованию администрации показывать сундуки, бочки, эндер-сундук и другие блоки хранения.",
+        type: "inspection",
+        extra: "Осмотр администрацией",
+        note: "Отказ от показа означает проверку хранилищ администрацией сервера.",
+        price: { amethyst: "Осмотр", diamond: "Осмотр" }
       },
 
       /* Правила владельца магазина */
@@ -4018,6 +5387,7 @@ FlameRaper
         group: "jobs",
         title: "Судья",
         subtitle: "6 правил • справедливость и протокол",
+        salary: "Зарплата: <strong>1 стак алмазов</strong> или <strong>2 стака аметистов</strong> за заседание.",
         icon: "icon-gavel"
       }
     ];
@@ -4092,6 +5462,14 @@ FlameRaper
         return "Выговор";
       }
 
+      if (rule.type === "ban") {
+        return rule.extra || "Бан навсегда";
+      }
+
+      if (rule.type === "inspection") {
+        return rule.extra || "Осмотр администрацией";
+      }
+
       if (rule.type === "prison") {
         return rule.extra;
       }
@@ -4123,12 +5501,28 @@ FlameRaper
       if (rule.type === "prison") {
         className += " price-badge--prison-only";
       }
+      if (rule.type === "ban") {
+        className += " price-badge--ban";
+      }
+      if (rule.type === "inspection") {
+        className += " price-badge--inspection";
+      }
       return className;
     }
 
     function priceBadgeInner(rule, currency) {
       if (rule.type === "warning") {
         return '<svg class="warning-icon" aria-hidden="true"><use href="#icon-warning"></use></svg><span>Выговор</span>';
+      }
+
+      if (rule.type === "ban") {
+        return '<svg class="ban-icon" aria-hidden="true"><use href="#icon-ban"></use></svg><span>' +
+          escapeHTML(rule.extra || "Бан навсегда") + "</span>";
+      }
+
+      if (rule.type === "inspection") {
+        return '<svg class="inspection-icon" aria-hidden="true"><use href="#icon-inspection"></use></svg><span>' +
+          escapeHTML(rule.extra || "Осмотр администрацией") + "</span>";
       }
 
       if (rule.type === "prison") {
@@ -4158,7 +5552,8 @@ FlameRaper
 
     /* Числовая сумма для калькулятора: стак = 64 единицы валюты. */
     function ruleMoneyValue(rule, currency) {
-      if (!rule || rule.type === "warning" || rule.type === "prison") {
+      if (!rule || rule.type === "warning" || rule.type === "prison" ||
+          rule.type === "ban" || rule.type === "inspection") {
         return 0;
       }
 
@@ -4174,6 +5569,24 @@ FlameRaper
     function formatMoney(value, currency) {
       const meta = CURRENCY_META[currency];
       return value + " " + pluralize(value, meta.forms);
+    }
+
+    /* Итог в стаках: 64 единицы = 1 стак. Например, 76 → «1 стак 12 алмазов». */
+    function formatStackMoney(value, currency) {
+      const meta = CURRENCY_META[currency];
+      const stacks = Math.floor(value / 64);
+      const rest = value % 64;
+
+      if (stacks <= 0) {
+        return formatMoney(value, currency);
+      }
+
+      const stackPart = stacks + " " + pluralize(stacks, ["стак", "стака", "стаков"]);
+      if (rest === 0) {
+        return stackPart + " " + meta.forms[2];
+      }
+
+      return stackPart + " " + rest + " " + pluralize(rest, meta.forms);
     }
 
     function stockNote(rule) {
@@ -4197,15 +5610,21 @@ FlameRaper
         const note = rule.note
           ? '<span class="rule-card__note">' + escapeHTML(rule.note) + "</span>"
           : "";
+        const cardClass = "rule-card" + (rule.type === "ban" ? " rule-card--ban" : "");
+        const fineLabel = rule.type === "ban" || rule.type === "warning"
+          ? "Санкция"
+          : rule.type === "inspection"
+            ? "Проверка"
+            : "Штраф";
 
         return (
-          '<article class="rule-card reveal" style="--reveal-delay:' + (index * 70) + 'ms">' +
+          '<article class="' + cardClass + '" style="--reveal-delay:' + (index * 70) + 'ms">' +
             '<div class="rule-card__top">' +
               '<span class="rule-card__number">' + String(index + 1).padStart(2, "0") + "</span>" +
             "</div>" +
             '<p class="rule-card__text">' + escapeHTML(rule.text) + note + "</p>" +
             '<div class="rule-card__footer">' +
-              '<span class="fine-label">Штраф</span>' +
+              '<span class="fine-label">' + fineLabel + "</span>" +
               '<span class="' + priceBadgeClass(rule) + '" data-rule-id="' + rule.id + '" aria-label="Штраф: ' + escapeHTML(priceText(rule, currentCurrency)) + '">' +
                 priceBadgeInner(rule, currentCurrency) +
               "</span>" +
@@ -4215,7 +5634,7 @@ FlameRaper
       }).join("");
 
       const helpCard =
-        '<article class="rule-card rule-card--help reveal" style="--reveal-delay:120ms">' +
+        '<article class="rule-card rule-card--help" style="--reveal-delay:120ms">' +
           '<div class="rule-card__top">' +
             '<span class="rule-card__number">?</span>' +
           "</div>" +
@@ -4268,6 +5687,12 @@ FlameRaper
           "</h3>" +
           '<div class="accordion__panel" id="' + panelId + '" role="region" aria-labelledby="' + triggerId + '" aria-hidden="true">' +
             '<div class="accordion__inner">' +
+              (section.salary
+                ? '<p class="accordion__salary">' +
+                    '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-diamond"></use></svg>' +
+                    '<span>' + section.salary + "</span>" +
+                  "</p>"
+                : "") +
               '<ul class="accordion__list">' + items + "</ul>" +
             "</div>" +
           "</div>" +
@@ -4479,7 +5904,7 @@ FlameRaper
       function updateLabel() {
         if (label) {
           label.textContent = collapsed
-            ? "Показать все " + cards.length + " правил"
+            ? "Показать все " + cards.length + " правила"
             : "Свернуть правила";
         }
         button.setAttribute("aria-expanded", String(!collapsed));
@@ -4515,9 +5940,8 @@ FlameRaper
 
         // Фиксируем текущую высоту, чтобы сворачивание шло плавно.
         wrap.style.maxHeight = grid.offsetHeight + 24 + "px";
-        window.requestAnimationFrame(() => {
-          window.requestAnimationFrame(collapse);
-        });
+        void wrap.offsetHeight;
+        collapse();
       });
 
       window.addEventListener("resize", () => {
@@ -4626,11 +6050,26 @@ FlameRaper
           instance.unobserve(entry.target);
         });
       }, {
-        threshold: 0.08,
-        rootMargin: "0px 0px -40px 0px"
+        threshold: 0.01,
+        rootMargin: "0px 0px 0px 0px"
       });
 
       elements.forEach((element) => observer.observe(element));
+
+      // Страховка: элементы, которые уже в кадре, проявляются даже если
+      // браузер не прислал первое пересечение (например, при открытии с якорем).
+      window.setTimeout(() => {
+        elements.forEach((element) => {
+          if (element.classList.contains("is-visible")) {
+            return;
+          }
+          const box = element.getBoundingClientRect();
+          if (box.top < window.innerHeight && box.bottom > 0) {
+            element.classList.add("is-visible");
+            observer.unobserve(element);
+          }
+        });
+      }, 1200);
     }
 
     /* ==========================================================================
@@ -4747,6 +6186,7 @@ FlameRaper
     const calcSelected = new Set();
     let calcLastFocus = null;
     let calcCloseTimer = 0;
+    let calcStackMode = true;
 
     function calcRuleList() {
       return RULES.filter((rule) => (
@@ -4795,10 +6235,11 @@ FlameRaper
 
       const president = Math.round(total * 0.16);
       const victim = total - president;
+      const formatter = calcStackMode ? formatStackMoney : formatMoney;
 
-      totalElement.textContent = formatMoney(total, currentCurrency);
-      presidentElement.textContent = formatMoney(president, currentCurrency);
-      victimElement.textContent = formatMoney(victim, currentCurrency);
+      totalElement.textContent = formatter(total, currentCurrency);
+      presidentElement.textContent = formatter(president, currentCurrency);
+      victimElement.textContent = formatter(victim, currentCurrency);
     }
 
     function refreshCalculator() {
@@ -4925,6 +6366,18 @@ FlameRaper
           renderCalcList();
         });
       }
+
+      document.querySelectorAll("[data-calc-mode]").forEach((button) => {
+        button.addEventListener("click", () => {
+          calcStackMode = button.dataset.calcMode === "stack";
+          document.querySelectorAll("[data-calc-mode]").forEach((item) => {
+            const active = item === button;
+            item.classList.toggle("is-active", active);
+            item.setAttribute("aria-pressed", String(active));
+          });
+          updateCalcSummary();
+        });
+      });
 
       document.addEventListener("keydown", (event) => {
         const modalOverlay = document.getElementById("calcOverlay");
@@ -5126,6 +6579,419 @@ FlameRaper
     }
 
     /* ==========================================================================
+       Таймер отчёта по налогам
+       ========================================================================== */
+    function nextTaxDeadline(now) {
+      const today = new Date(now);
+      const day = today.getDay();
+      const addDays = (6 - day + 7) % 7;
+      const deadline = new Date(
+        today.getFullYear(),
+        today.getMonth(),
+        today.getDate() + addDays,
+        23,
+        59,
+        0,
+        0
+      );
+
+      // Если суббота уже прошла по времени — ждём следующую.
+      if (deadline.getTime() <= now) {
+        deadline.setDate(deadline.getDate() + 7);
+      }
+
+      return deadline;
+    }
+
+    function updateTaxTimer() {
+      const timer = document.getElementById("taxTimer");
+      const valueElement = document.getElementById("taxTimerValue");
+      if (!timer || !valueElement) {
+        return;
+      }
+
+      const now = Date.now();
+      const deadline = nextTaxDeadline(now);
+      const remaining = Math.max(0, deadline.getTime() - now);
+      const totalSeconds = Math.floor(remaining / 1000);
+      const days = Math.floor(totalSeconds / 86400);
+      const hours = Math.floor((totalSeconds % 86400) / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
+
+      valueElement.textContent = days > 0
+        ? days + " д " + hours + " ч " + minutes + " мин"
+        : hours + " ч " + minutes + " мин " + seconds + " сек";
+
+      // Чем ближе суббота, тем краснее таймер: 0 — спокойный жёлтый, 1 — тревожный красный.
+      const week = 7 * 24 * 60 * 60 * 1000;
+      const urgency = Math.max(0, Math.min(1, 1 - remaining / week));
+      const green = Math.round(209 - urgency * 122);
+      const blue = Math.round(102 - urgency * 32);
+      const color = "rgb(255, " + green + ", " + blue + ")";
+
+      timer.style.setProperty("--tax-color", color);
+      timer.style.borderColor = "rgba(255, " + green + ", " + blue + ", " + (0.22 + urgency * 0.38).toFixed(3) + ")";
+      timer.style.boxShadow = urgency > 0.65
+        ? "0 0 " + Math.round(10 + urgency * 18) + "px rgba(255, " + green + ", " + blue + ", 0.16)"
+        : "none";
+
+      timer.setAttribute(
+        "aria-label",
+        "До отчёта по налогам " + valueElement.textContent + ". Дедлайн: суббота, 23:59."
+      );
+    }
+
+    function setupTaxTimer() {
+      updateTaxTimer();
+      window.setInterval(updateTaxTimer, 1000);
+    }
+
+    /* ==========================================================================
+       Навигация по сайту
+       ========================================================================== */
+    function setupSiteNav() {
+      const nav = document.getElementById("siteNav");
+      const toggle = document.getElementById("navToggle");
+      const close = document.getElementById("siteNavClose");
+      const backdrop = document.getElementById("navBackdrop");
+      if (!nav || !toggle) {
+        return;
+      }
+
+      const links = Array.from(nav.querySelectorAll("[data-nav-target]"));
+      const sections = links
+        .map((link) => document.getElementById(link.dataset.navTarget))
+        .filter(Boolean);
+
+      // На узком десктопе подписи скрыты визуально — оставляем доступное имя.
+      links.forEach((link) => {
+        const label = link.querySelector(".site-nav__label");
+        if (label && !link.hasAttribute("aria-label")) {
+          link.setAttribute("aria-label", label.textContent.trim());
+        }
+      });
+
+      function setOpen(open) {
+        nav.classList.toggle("is-open", open);
+        if (backdrop) {
+          backdrop.classList.toggle("is-open", open);
+        }
+        toggle.setAttribute("aria-expanded", String(open));
+        document.body.classList.toggle("nav-open", open);
+      }
+
+      toggle.addEventListener("click", () => {
+        setOpen(!nav.classList.contains("is-open"));
+      });
+
+      if (close) {
+        close.addEventListener("click", () => setOpen(false));
+      }
+
+      if (backdrop) {
+        backdrop.addEventListener("click", () => setOpen(false));
+      }
+
+      links.forEach((link) => {
+        link.addEventListener("click", () => setOpen(false));
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && nav.classList.contains("is-open")) {
+          setOpen(false);
+        }
+      });
+
+      // При переходе на десктоп убираем мобильную блокировку прокрутки.
+      window.addEventListener("resize", () => {
+        if (window.innerWidth >= 1100 && nav.classList.contains("is-open")) {
+          setOpen(false);
+        }
+      }, { passive: true });
+
+      let ticking = false;
+
+      function updateActive() {
+        const marker = window.scrollY + Math.min(220, window.innerHeight * 0.3);
+        let currentId = sections.length ? sections[0].id : "";
+
+        sections.forEach((section) => {
+          const top = section.getBoundingClientRect().top + window.scrollY;
+          if (top <= marker) {
+            currentId = section.id;
+          }
+        });
+
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 6) {
+          currentId = sections.length ? sections[sections.length - 1].id : currentId;
+        }
+
+        links.forEach((link) => {
+          const active = link.dataset.navTarget === currentId;
+          link.classList.toggle("is-active", active);
+          if (active) {
+            link.setAttribute("aria-current", "true");
+          } else {
+            link.removeAttribute("aria-current");
+          }
+        });
+      }
+
+      function onScroll() {
+        if (ticking) {
+          return;
+        }
+        ticking = true;
+        window.requestAnimationFrame(() => {
+          updateActive();
+          ticking = false;
+        });
+      }
+
+      window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("resize", onScroll, { passive: true });
+      window.addEventListener("load", onScroll);
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(onScroll).catch(() => {});
+      }
+      updateActive();
+    }
+
+    /* ==========================================================================
+       Поиск модов и текстур-паков (Modrinth)
+       ========================================================================== */
+    const MOD_QUERY_MIN = 2;
+    const MOD_RESULT_LIMIT = 9;
+    let modSearchType = "mod";
+    let modSearchTimer = 0;
+    let modRequestToken = 0;
+
+    const MOD_HARD_BLACKLIST = [
+      { label: "X-Ray", test: /(x[\s_-]?ray|wallhack|wall hack)/i },
+      { label: "Killaura", test: /(kill\s?aura|aimbot|auto[\s-]?clicker|autoclicker|reach\s?hack)/i },
+      { label: "ESP", test: /(player\s?esp|chest\s?esp|mob\s?esp|\besp\b|tracers)/i },
+      { label: "Freecam", test: /(free\s?cam|freecam|noclip)/i },
+      { label: "Nuker", test: /(nuker|seed\s?cracker|baritone)/i },
+      { label: "Чит-клиент", test: /(hacked\s?client|cheat\s?client|wurst|meteor\s?client|liquidbounce|aristois)/i },
+      { label: "Читы", test: /(\bcheats?\b|\bhacks?\b|\bhacked\b)/i }
+    ];
+
+    const MOD_SOFT_BLACKLIST = [
+      { label: "Полёт", test: /(\bfly(?:ing)?\b|\bflight\b|flyhack)/i },
+      { label: "Скорость / NoFall", test: /(nofall|no\s?fall|speed\s?hack|scaffold)/i }
+    ];
+
+    const MOD_SAFE_CATEGORIES = new Set([
+      "optimization", "decoration", "library", "technology", "adventure",
+      "magic", "food", "building", "cosmetic", "shaders", "worldgen",
+      "equipment", "mobs", "storage", "transportation", "utility"
+    ]);
+
+    function modVerdict(hit) {
+      const haystack = [
+        hit.title,
+        hit.slug,
+        hit.description,
+        Array.isArray(hit.categories) ? hit.categories.join(" ") : ""
+      ].join(" ");
+
+      // Защита от читов — не чит: такие проекты не отправляем в чёрный список.
+      if (/(anti[\s-]?xray|anti[\s-]?cheat|anticheat|xray[\s-]?snitch|orebfuscator)/i.test(haystack)) {
+        return { state: "check", label: "Проверить: защита от читов" };
+      }
+
+      for (const rule of MOD_HARD_BLACKLIST) {
+        if (rule.test.test(haystack)) {
+          return { state: "forbidden", label: "Запрещён: " + rule.label };
+        }
+      }
+
+      for (const rule of MOD_SOFT_BLACKLIST) {
+        if (rule.test.test(haystack)) {
+          return { state: "check", label: "Проверить: " + rule.label };
+        }
+      }
+
+      const categories = Array.isArray(hit.categories)
+        ? hit.categories.map((category) => String(category).toLowerCase())
+        : [];
+      const safe = modSearchType === "resourcepack" ||
+        categories.some((category) => MOD_SAFE_CATEGORIES.has(category));
+
+      return safe
+        ? { state: "allowed", label: "Похоже, разрешён" }
+        : { state: "check", label: "Проверить вручную" };
+    }
+
+    function formatDownloads(value) {
+      const numeric = Number(value) || 0;
+      try {
+        return new Intl.NumberFormat("ru-RU", {
+          notation: "compact",
+          maximumFractionDigits: 1
+        }).format(numeric);
+      } catch (error) {
+        return String(numeric);
+      }
+    }
+
+    function modCardMarkup(hit) {
+      const verdict = modVerdict(hit);
+      const badgeClass = verdict.state === "forbidden"
+        ? "mod-badge--forbidden"
+        : verdict.state === "allowed"
+          ? "mod-badge--allowed"
+          : "mod-badge--check";
+      const linkType = hit.project_type === "resourcepack" ? "resourcepack" : "mod";
+      const icon = hit.icon_url
+        ? '<img class="mod-card__icon" src="' + escapeHTML(hit.icon_url) + '" alt="" loading="lazy" referrerpolicy="no-referrer">'
+        : '<span class="mod-card__icon" aria-hidden="true"></span>';
+
+      return (
+        '<a class="mod-card" href="https://modrinth.com/' + linkType + "/" + encodeURIComponent(hit.slug) + '" target="_blank" rel="noopener noreferrer">' +
+          '<span class="mod-card__top">' +
+            icon +
+            '<span class="mod-card__titles">' +
+              '<span class="mod-card__title">' + escapeHTML(hit.title) + "</span>" +
+              '<span class="mod-card__author">' + escapeHTML(hit.author || "Modrinth") + "</span>" +
+            "</span>" +
+          "</span>" +
+          '<span class="mod-card__desc">' + escapeHTML(hit.description || "Без описания") + "</span>" +
+          '<span class="mod-card__meta">' +
+            '<span class="mod-card__downloads">' + formatDownloads(hit.downloads) + " скачиваний</span>" +
+            '<span class="mod-badge ' + badgeClass + '">' + escapeHTML(verdict.label) + "</span>" +
+          "</span>" +
+        "</a>"
+      );
+    }
+
+    function setModsStatus(text, state) {
+      const status = document.getElementById("modsStatus");
+      if (!status) {
+        return;
+      }
+      status.textContent = text;
+      status.dataset.state = state || "idle";
+    }
+
+    async function searchMods() {
+      const input = document.getElementById("modSearchInput");
+      const results = document.getElementById("modsResults");
+      if (!input || !results) {
+        return;
+      }
+
+      const query = input.value.trim();
+      if (query.length < MOD_QUERY_MIN) {
+        results.innerHTML = "";
+        setModsStatus("Введите хотя бы " + MOD_QUERY_MIN + " символа, чтобы начать поиск.", "idle");
+        return;
+      }
+
+      const token = ++modRequestToken;
+      const type = modSearchType;
+      const facet = encodeURIComponent(JSON.stringify([["project_type:" + type]]));
+      const url = "https://api.modrinth.com/v2/search?query=" + encodeURIComponent(query) +
+        "&limit=" + MOD_RESULT_LIMIT +
+        "&index=relevance&facets=" + facet;
+
+      results.innerHTML = "";
+      results.setAttribute("aria-busy", "true");
+      setModsStatus("Ищем в Modrinth…", "loading");
+
+      const controller = new AbortController();
+      const timeout = window.setTimeout(() => controller.abort(), 10000);
+
+      try {
+        const response = await fetch(url, {
+          headers: { Accept: "application/json" },
+          signal: controller.signal
+        });
+
+        if (!response.ok) {
+          throw new Error("Modrinth request failed: " + response.status);
+        }
+
+        const data = await response.json();
+        if (token !== modRequestToken) {
+          return;
+        }
+
+        const hits = Array.isArray(data.hits) ? data.hits : [];
+        const noun = type === "resourcepack" ? "текстур-паков" : "модов";
+
+        if (!hits.length) {
+          setModsStatus("Ничего не найдено по запросу «" + query + "». Попробуйте другое название.", "empty");
+          return;
+        }
+
+        results.innerHTML = hits.map(modCardMarkup).join("");
+        const total = Number(data.total_hits) || hits.length;
+        setModsStatus(
+          "Найдено " + total.toLocaleString("ru-RU") + " " + noun +
+          ". Показаны первые " + hits.length + ". Нажмите на карточку, чтобы открыть проект.",
+          "ready"
+        );
+      } catch (error) {
+        if (token !== modRequestToken) {
+          return;
+        }
+        setModsStatus("Не удалось связаться с Modrinth. Проверьте интернет и попробуйте ещё раз.", "error");
+      } finally {
+        window.clearTimeout(timeout);
+        results.removeAttribute("aria-busy");
+      }
+    }
+
+    function setupModsSearch() {
+      const form = document.getElementById("modSearchForm");
+      const input = document.getElementById("modSearchInput");
+      if (!form || !input) {
+        return;
+      }
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        window.clearTimeout(modSearchTimer);
+        searchMods();
+      });
+
+      input.addEventListener("input", () => {
+        window.clearTimeout(modSearchTimer);
+        const query = input.value.trim();
+
+        if (query.length < MOD_QUERY_MIN) {
+          modRequestToken += 1;
+          const results = document.getElementById("modsResults");
+          if (results) {
+            results.innerHTML = "";
+          }
+          setModsStatus("Введите хотя бы " + MOD_QUERY_MIN + " символа, чтобы начать поиск.", "idle");
+          return;
+        }
+
+        modSearchTimer = window.setTimeout(searchMods, 450);
+      });
+
+      document.querySelectorAll("[data-mod-type]").forEach((button) => {
+        button.addEventListener("click", () => {
+          modSearchType = button.dataset.modType === "resourcepack" ? "resourcepack" : "mod";
+          document.querySelectorAll("[data-mod-type]").forEach((item) => {
+            const active = item === button;
+            item.classList.toggle("is-active", active);
+            item.setAttribute("aria-pressed", String(active));
+          });
+
+          if (input.value.trim().length >= MOD_QUERY_MIN) {
+            window.clearTimeout(modSearchTimer);
+            searchMods();
+          }
+        });
+      });
+    }
+
+    /* ==========================================================================
        Фоновые пиксельные частицы
        ========================================================================== */
     function createParticles() {
@@ -5179,6 +7045,9 @@ FlameRaper
       setupCalculator();
       setupServerStatus();
       updateServerStatus();
+      setupTaxTimer();
+      setupSiteNav();
+      setupModsSearch();
       createParticles();
     }
 
