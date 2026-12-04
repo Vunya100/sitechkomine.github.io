@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Правила Minecraft-сервера SitechkoMine: 22 основных правила, команда, суд, постройки, профессии, налоги и торговля. IP sitechko.aternos.me:45209, версия 26.3. Калькулятор штрафов в аметистах и алмазах, таймер отчёта, шаблоны заявлений и поиск модов.">
+  <meta name="description" content="Правила Minecraft-сервера SitechkoMine: 23 основных правила, команда, суд, постройки, профессии, налоги и торговля. IP sitechko.aternos.me:45209, версия 26.3. Калькулятор штрафов в аметистах и алмазах, таймер отчёта, шаблоны заявлений и поиск модов.">
   <meta name="theme-color" content="#1a1410">
   <title>SitechkoMine — Правила сервера</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231a1410'/%3E%3Cpath d='M9 6h14l3 7-10 13L6 13l3-7z' fill='%23ffb84d'/%3E%3C/svg%3E">
@@ -1782,6 +1782,195 @@
       transform: rotate(180deg);
     }
 
+    .rules-toolbar__actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .rules-search-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 11px;
+      border: 1px solid rgba(255, 209, 102, 0.22);
+      border-radius: 8px;
+      color: var(--text-2);
+      background: rgba(255, 209, 102, 0.05);
+      font-family: var(--font-body);
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: color var(--transition), border-color var(--transition), background var(--transition), transform var(--transition);
+    }
+
+    .rules-search-toggle svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .rules-search-toggle:hover,
+    .rules-search-toggle[aria-expanded="true"] {
+      color: var(--yellow);
+      border-color: rgba(255, 209, 102, 0.46);
+      background: rgba(255, 209, 102, 0.12);
+      transform: translateY(-1px);
+    }
+
+    .rules-sort {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .rules-sort select {
+      appearance: none;
+      -webkit-appearance: none;
+      padding: 8px 28px 8px 11px;
+      border: 1px solid rgba(255, 209, 102, 0.18);
+      border-radius: 8px;
+      color: var(--text-2);
+      background: rgba(26, 20, 16, 0.55);
+      font-family: var(--font-body);
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: color var(--transition), border-color var(--transition), background var(--transition);
+    }
+
+    .rules-sort select:hover,
+    .rules-sort select:focus-visible {
+      color: var(--yellow);
+      border-color: rgba(255, 209, 102, 0.42);
+      outline: none;
+    }
+
+    .rules-sort::after {
+      content: "";
+      position: absolute;
+      right: 11px;
+      top: 50%;
+      width: 6px;
+      height: 6px;
+      border-right: 1.5px solid var(--text-3);
+      border-bottom: 1.5px solid var(--text-3);
+      transform: translateY(-70%) rotate(45deg);
+      pointer-events: none;
+    }
+
+    .rules-sort option {
+      color: var(--text);
+      background: #2b2018;
+    }
+
+    .rules-search {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: -6px 0 18px;
+      padding: 10px 12px;
+      border: 1px solid rgba(255, 209, 102, 0.16);
+      border-radius: 12px;
+      background: rgba(26, 20, 16, 0.55);
+    }
+
+    .rules-search[hidden] {
+      display: none;
+    }
+
+    .rules-search__field {
+      display: flex;
+      flex: 1;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .rules-search__field > svg {
+      flex: none;
+      width: 17px;
+      height: 17px;
+      color: var(--orange);
+    }
+
+    .rules-search input {
+      flex: 1;
+      min-width: 0;
+      padding: 4px 0;
+      border: 0;
+      outline: 0;
+      color: var(--text);
+      background: transparent;
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+    }
+
+    .rules-search input::placeholder {
+      color: var(--text-3);
+    }
+
+    .rules-search input::-webkit-search-cancel-button,
+    .rules-search input::-webkit-search-decoration {
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .rules-search__clear {
+      display: grid;
+      flex: none;
+      width: 26px;
+      height: 26px;
+      place-items: center;
+      border: 1px solid rgba(255, 209, 102, 0.18);
+      border-radius: 7px;
+      color: var(--text-2);
+      background: rgba(255, 209, 102, 0.06);
+      font-size: 1rem;
+      line-height: 1;
+      cursor: pointer;
+      transition: color var(--transition), border-color var(--transition), background var(--transition);
+    }
+
+    .rules-search__clear[hidden] {
+      display: none;
+    }
+
+    .rules-search__clear:hover {
+      color: var(--yellow);
+      border-color: rgba(255, 209, 102, 0.42);
+      background: rgba(255, 209, 102, 0.12);
+    }
+
+    .rules-search__status {
+      flex: none;
+      margin: 0;
+      color: var(--text-3);
+      font-size: 0.72rem;
+      white-space: nowrap;
+    }
+
+    .rules-empty {
+      grid-column: 1 / -1;
+      margin: 0;
+      padding: 30px 20px;
+      border: 1px dashed rgba(255, 209, 102, 0.22);
+      border-radius: 16px;
+      color: var(--text-3);
+      background: rgba(26, 20, 16, 0.38);
+      text-align: center;
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    .rules-empty strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--text-2);
+      font-size: 1rem;
+    }
+
     .rules-collapse {
       position: relative;
       transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
@@ -3432,6 +3621,21 @@
       font-weight: 400;
     }
 
+    .footer__credit {
+      display: inline-block;
+      margin-top: 4px;
+      color: var(--text-3);
+      font-family: var(--font-body);
+      font-size: 0.74rem;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+    }
+
+    .footer__credit strong {
+      color: var(--text-2);
+      font-weight: 700;
+    }
+
     .footer__note {
       margin: 0;
       color: var(--text-3);
@@ -3712,6 +3916,34 @@
         margin-bottom: 30px;
       }
 
+      .rules-toolbar {
+        flex-wrap: wrap;
+        align-items: flex-start;
+      }
+
+      .rules-toolbar__actions {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .rules-sort {
+        flex: 1;
+      }
+
+      .rules-sort select {
+        width: 100%;
+      }
+
+      .rules-search {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+      }
+
+      .rules-search__status {
+        white-space: normal;
+      }
+
       .footer__inner {
         grid-template-columns: 1fr auto;
       }
@@ -3724,6 +3956,19 @@
     }
 
     @media (max-width: 560px) {
+      .rules-search-toggle span {
+        display: none;
+      }
+
+      .rules-search-toggle {
+        padding: 8px 10px;
+      }
+
+      .rules-search-toggle svg {
+        width: 17px;
+        height: 17px;
+      }
+
       .currency-switch {
         grid-template-columns: 1fr;
       }
@@ -4322,7 +4567,7 @@
       </div>
 
       <div class="hero__stats" aria-label="Кратко о сервере">
-        <span class="hero__stat"><strong>22</strong> правила</span>
+        <span class="hero__stat"><strong>23</strong> правила</span>
         <span class="hero__stat"><strong>14</strong> разделов</span>
         <span class="hero__stat"><strong>2</strong> валюты</span>
       </div>
@@ -4460,16 +4705,39 @@
       <div class="container">
         <div class="section-heading reveal">
           <span class="section-heading__kicker">Основные правила</span>
-          <h2 id="rules-heading">Двадцать два правила уютного сервера</h2>
+          <h2 id="rules-heading">Двадцать три правила уютного сервера</h2>
           <p>Коротко, по делу и с уважением к каждому игроку. IC — всё, что происходит внутри игрового мира. Штрафы указаны в выбранной валюте, а несколько нарушений можно сложить в калькуляторе.</p>
         </div>
 
         <div class="rules-toolbar reveal">
-          <span class="rules-toolbar__label"><strong>22</strong> правила сервера</span>
-          <button class="rules-toggle" id="rulesToggle" type="button" aria-expanded="true" aria-controls="rulesCollapse">
-            <span data-rules-toggle-label>Свернуть правила</span>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-chevron"></use></svg>
-          </button>
+          <span class="rules-toolbar__label"><strong id="rulesCount">23</strong> <span id="rulesCountLabel">правила сервера</span></span>
+          <div class="rules-toolbar__actions">
+            <button class="rules-search-toggle" id="rulesSearchToggle" type="button" aria-expanded="false" aria-controls="rulesSearchPanel" aria-label="Поиск по правилам">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-search"></use></svg>
+              <span>Поиск</span>
+            </button>
+            <label class="rules-sort">
+              <span class="sr-only">Сортировка правил</span>
+              <select id="rulesSort" aria-label="Сортировка правил">
+                <option value="severity">Сначала важные</option>
+                <option value="number">По номеру</option>
+                <option value="alpha">По алфавиту</option>
+              </select>
+            </label>
+            <button class="rules-toggle" id="rulesToggle" type="button" aria-expanded="true" aria-controls="rulesCollapse">
+              <span data-rules-toggle-label>Свернуть правила</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-chevron"></use></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="rules-search" id="rulesSearchPanel" hidden>
+          <div class="rules-search__field">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-search"></use></svg>
+            <input id="rulesSearchInput" type="search" placeholder="Найти правило: дюп, читы, налог…" autocomplete="off" spellcheck="false" aria-label="Поиск по правилам">
+            <button class="rules-search__clear" id="rulesSearchClear" type="button" aria-label="Очистить поиск" hidden>×</button>
+          </div>
+          <p class="rules-search__status" id="rulesSearchStatus" role="status" aria-live="polite"></p>
         </div>
 
         <div class="rules-collapse" id="rulesCollapse">
@@ -4501,7 +4769,7 @@
         <div class="section-heading reveal">
           <span class="section-heading__kicker">Работы</span>
           <h2 id="jobs-heading">Профессии сервера</h2>
-          <p>Шахтёр, фермер, строитель, владелец магазина, RP-продавец и судья — шесть путей для тех, кто хочет приносить пользу серверу.</p>
+          <p>Шахтёр, фермер, строитель, владелец магазина, RP-продавец, судья и адвокат — семь путей для тех, кто хочет приносить пользу серверу.</p>
         </div>
 
         <div class="accordion-list" id="jobsList"></div>
@@ -4891,11 +5159,12 @@ FlameRaper
 
           <details class="qa-item reveal">
             <summary>
-              <span class="qa-item__q">Как стать судьёй или получить профессию?</span>
+              <span class="qa-item__q">Как стать судьёй, адвокатом или получить профессию?</span>
               <span class="qa-item__toggle" aria-hidden="true"></span>
             </summary>
             <div class="qa-item__a">
               <p>Напишите президенту или заместителю, укажите желаемую профессию и опыт. Судья получает <strong>1 стак алмазов</strong> или <strong>2 стака аметистов</strong> за заседание и обязан соблюдать правила суда.</p>
+              <p>Адвокат получает <strong>32 аметиста</strong> или <strong>64 алмаза</strong> за проведённое дело, соблюдает адвокатскую тайну и не имеет права подделывать доказательства.</p>
             </div>
           </details>
 
@@ -4956,7 +5225,7 @@ FlameRaper
   <footer class="site-footer">
     <div class="footer__divider" aria-hidden="true"></div>
     <div class="container footer__inner">
-      <p class="footer__brand">© <span id="year">2026</span> <strong>SitechkoMine</strong></p>
+      <p class="footer__brand">© <span id="year">2026</span> <strong>SitechkoMine</strong><br><span class="footer__credit">Сайт сделал <strong>vunya100</strong></span></p>
       <p class="footer__note">Всю другую информацию можно узнать у президентов или в MAX.</p>
       <button class="footer__top" type="button" data-scroll-top>
         Наверх
@@ -5217,6 +5486,15 @@ FlameRaper
         extra: "Осмотр администрацией",
         note: "Отказ от показа означает проверку хранилищ администрацией сервера.",
         price: { amethyst: "Осмотр", diamond: "Осмотр" }
+      },
+      {
+        id: 23,
+        section: "main",
+        text: "Дюп запрещён — бан навсегда.",
+        type: "ban",
+        extra: "Бан навсегда",
+        note: "Любое дублирование предметов через баги, лаги или сторонние программы считается нарушением.",
+        price: { amethyst: "Бан", diamond: "Бан" }
       },
 
       /* Правила владельца магазина */
@@ -5492,6 +5770,50 @@ FlameRaper
         price: { amethyst: 16, diamond: 32 }
       },
 
+      /* Работа: адвокат */
+      {
+        id: "lawyer-1",
+        section: "lawyer",
+        text: "Соблюдать адвокатскую тайну и не разглашать детали дела без согласия клиента.",
+        type: "amount",
+        price: { amethyst: 32, diamond: 64 }
+      },
+      {
+        id: "lawyer-2",
+        section: "lawyer",
+        text: "Не брать дело, если есть личная заинтересованность, и заявлять самоотвод.",
+        type: "amount",
+        price: { amethyst: 32, diamond: 64 }
+      },
+      {
+        id: "lawyer-3",
+        section: "lawyer",
+        text: "Представлять клиента честно: без подкупа, сговора и давления на свидетелей.",
+        type: "stack",
+        price: { amethyst: "1 стак", diamond: "2 стака" }
+      },
+      {
+        id: "lawyer-4",
+        section: "lawyer",
+        text: "Помогать клиенту собирать доказательства и не подделывать документы.",
+        type: "stack",
+        price: { amethyst: "1 стак", diamond: "2 стака" }
+      },
+      {
+        id: "lawyer-5",
+        section: "lawyer",
+        text: "Приходить на заседание вовремя и не затягивать процесс без причины.",
+        type: "amount",
+        price: { amethyst: 16, diamond: 32 }
+      },
+      {
+        id: "lawyer-6",
+        section: "lawyer",
+        text: "Брать оплату только по согласованной таксе и выдавать расписку.",
+        type: "amount",
+        price: { amethyst: 16, diamond: 32 }
+      },
+
       /* Работа: шахтёр */
       {
         id: "miner-2",
@@ -5640,6 +5962,14 @@ FlameRaper
         subtitle: "6 правил • справедливость и протокол",
         salary: "Зарплата: <strong>1 стак алмазов</strong> или <strong>2 стака аметистов</strong> за заседание.",
         icon: "icon-gavel"
+      },
+      {
+        id: "lawyer",
+        group: "jobs",
+        title: "Адвокат",
+        subtitle: "6 правил • защита и тайна",
+        salary: "Зарплата: <strong>32 аметиста</strong> или <strong>64 алмаза</strong> за проведённое дело.",
+        icon: "icon-shield"
       }
     ];
 
@@ -5648,6 +5978,8 @@ FlameRaper
        ========================================================================== */
     let currentCurrency = getSavedCurrency();
     let priceAnimationTimers = [];
+    let rulesQuery = "";
+    let rulesSort = "severity";
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     function getSavedCurrency() {
@@ -5853,9 +6185,72 @@ FlameRaper
     /* ==========================================================================
        Рендер карточек и аккордеонов
        ========================================================================== */
+    const RULE_SORT_WEIGHT = {
+      ban: 0,
+      prison: 1,
+      inspection: 2,
+      tax: 3,
+      "stack-prison": 4,
+      stack: 5,
+      "mixed-stack": 5,
+      amount: 6,
+      warning: 7
+    };
+
+    function sortRules(rules) {
+      const sorted = rules.slice();
+
+      if (rulesSort === "alpha") {
+        sorted.sort((a, b) => a.text.localeCompare(b.text, "ru"));
+        return sorted;
+      }
+
+      if (rulesSort === "severity") {
+        sorted.sort((a, b) => {
+          const weightA = RULE_SORT_WEIGHT[a.type] ?? 9;
+          const weightB = RULE_SORT_WEIGHT[b.type] ?? 9;
+          if (weightA !== weightB) {
+            return weightA - weightB;
+          }
+          return Number(a.id) - Number(b.id);
+        });
+        return sorted;
+      }
+
+      sorted.sort((a, b) => Number(a.id) - Number(b.id));
+      return sorted;
+    }
+
     function renderRules() {
       const grid = document.getElementById("rulesGrid");
-      const mainRules = RULES.filter((rule) => rule.section === "main");
+      const query = rulesQuery.trim().toLowerCase();
+      let mainRules = RULES.filter((rule) => rule.section === "main");
+
+      if (query) {
+        mainRules = mainRules.filter((rule) => {
+          const haystack = (rule.text + " " + (rule.note || "")).toLowerCase();
+          return haystack.includes(query);
+        });
+      }
+
+      mainRules = sortRules(mainRules);
+
+      const totalRules = RULES.filter((rule) => rule.section === "main").length;
+      const count = document.getElementById("rulesCount");
+      const countLabel = document.getElementById("rulesCountLabel");
+      if (count) {
+        count.textContent = String(totalRules);
+      }
+      if (countLabel) {
+        countLabel.textContent = pluralize(totalRules, ["правило", "правила", "правил"]) + " сервера";
+      }
+
+      if (!mainRules.length) {
+        grid.innerHTML =
+          '<p class="rules-empty"><strong>Ничего не найдено</strong>' +
+          "Попробуйте другое слово: «дюп», «читы», «налог» или «ПВП».</p>";
+        return;
+      }
 
       const cards = mainRules.map((rule, index) => {
         const note = rule.note
@@ -5867,11 +6262,14 @@ FlameRaper
           : rule.type === "inspection"
             ? "Проверка"
             : "Штраф";
+        const ruleNumber = typeof rule.id === "number"
+          ? String(rule.id).padStart(2, "0")
+          : String(rule.id);
 
         return (
           '<article class="' + cardClass + '" style="--reveal-delay:' + (index * 70) + 'ms">' +
             '<div class="rule-card__top">' +
-              '<span class="rule-card__number">' + String(index + 1).padStart(2, "0") + "</span>" +
+              '<span class="rule-card__number">' + ruleNumber + "</span>" +
             "</div>" +
             '<p class="rule-card__text">' + escapeHTML(rule.text) + note + "</p>" +
             '<div class="rule-card__footer">' +
@@ -5884,8 +6282,9 @@ FlameRaper
         );
       }).join("");
 
-      const helpCard =
-        '<article class="rule-card rule-card--help" style="--reveal-delay:120ms">' +
+      const helpCard = query
+        ? ""
+        : '<article class="rule-card rule-card--help" style="--reveal-delay:120ms">' +
           '<div class="rule-card__top">' +
             '<span class="rule-card__number">?</span>' +
           "</div>" +
@@ -6133,12 +6532,15 @@ FlameRaper
       }
 
       const label = button.querySelector("[data-rules-toggle-label]");
-      const cards = Array.from(grid.querySelectorAll(".rule-card:not(.rule-card--help)"));
-      const helpLink = grid.querySelector(".rule-card--help .help-link");
       let collapsed = false;
       let resizeTimer = 0;
 
+      function getCards() {
+        return Array.from(grid.querySelectorAll(".rule-card:not(.rule-card--help)"));
+      }
+
       function visibleCount() {
+        const cards = getCards();
         const template = window.getComputedStyle(grid).gridTemplateColumns;
         const columns = template && template !== "none"
           ? template.split(" ").filter(Boolean).length
@@ -6148,17 +6550,20 @@ FlameRaper
       }
 
       function collapsedHeight() {
+        const cards = getCards();
         const last = cards[visibleCount() - 1];
         return last ? Math.round(last.offsetTop + last.offsetHeight + 20) : 0;
       }
 
       function updateLabel() {
+        const count = getCards().length;
         if (label) {
           label.textContent = collapsed
-            ? "Показать все " + cards.length + " правила"
+            ? "Показать все " + count + " " + pluralize(count, ["правило", "правила", "правил"])
             : "Свернуть правила";
         }
         button.setAttribute("aria-expanded", String(!collapsed));
+        const helpLink = grid.querySelector(".rule-card--help .help-link");
         if (helpLink) {
           helpLink.tabIndex = collapsed ? -1 : 0;
         }
@@ -6204,6 +6609,16 @@ FlameRaper
         }, 140);
       }, { passive: true });
 
+      // После поиска или сортировки карточки перерисовываются — обновляем высоту и подпись.
+      document.addEventListener("rules:updated", () => {
+        if (collapsed) {
+          wrap.style.maxHeight = collapsedHeight() + "px";
+        } else {
+          wrap.style.maxHeight = "none";
+        }
+        updateLabel();
+      });
+
       if (document.fonts && document.fonts.ready) {
         document.fonts.ready.then(() => {
           if (collapsed) {
@@ -6211,6 +6626,95 @@ FlameRaper
           }
         }).catch(() => {});
       }
+    }
+
+    /* ==========================================================================
+       Поиск и сортировка основных правил
+       ========================================================================== */
+    function setupRulesSearch() {
+      const toggle = document.getElementById("rulesSearchToggle");
+      const panel = document.getElementById("rulesSearchPanel");
+      const input = document.getElementById("rulesSearchInput");
+      const clear = document.getElementById("rulesSearchClear");
+      const status = document.getElementById("rulesSearchStatus");
+      const sort = document.getElementById("rulesSort");
+      const collapseToggle = document.getElementById("rulesToggle");
+      if (!toggle || !panel || !input || !sort) {
+        return;
+      }
+
+      function ensureExpanded() {
+        if (collapseToggle && collapseToggle.getAttribute("aria-expanded") === "false") {
+          collapseToggle.click();
+        }
+      }
+
+      function visibleRules() {
+        const grid = document.getElementById("rulesGrid");
+        return grid ? grid.querySelectorAll(".rule-card:not(.rule-card--help)").length : 0;
+      }
+
+      function apply() {
+        rulesQuery = input.value.trim();
+        rulesSort = sort.value;
+        if (clear) {
+          clear.hidden = !rulesQuery;
+        }
+
+        if (rulesQuery) {
+          ensureExpanded();
+        }
+
+        renderRules();
+        document.dispatchEvent(new CustomEvent("rules:updated"));
+
+        if (status) {
+          if (!rulesQuery) {
+            status.textContent = "";
+          } else {
+            const count = visibleRules();
+            status.textContent = count
+              ? "Найдено: " + count + " " + pluralize(count, ["правило", "правила", "правил"])
+              : "Ничего не найдено";
+          }
+        }
+      }
+
+      toggle.addEventListener("click", () => {
+        const isOpen = toggle.getAttribute("aria-expanded") === "true";
+        const next = !isOpen;
+        toggle.setAttribute("aria-expanded", String(next));
+        panel.hidden = !next;
+
+        if (next) {
+          ensureExpanded();
+          input.focus();
+        } else {
+          input.value = "";
+          apply();
+        }
+      });
+
+      input.addEventListener("input", apply);
+
+      input.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+          event.preventDefault();
+          input.value = "";
+          apply();
+          toggle.focus();
+        }
+      });
+
+      if (clear) {
+        clear.addEventListener("click", () => {
+          input.value = "";
+          apply();
+          input.focus();
+        });
+      }
+
+      sort.addEventListener("change", apply);
     }
 
     /* ==========================================================================
@@ -7359,6 +7863,7 @@ FlameRaper
       setupCurrencyControls();
       setupAccordions();
       setupRulesCollapse();
+      setupRulesSearch();
       setupTemplateCopy();
       setupReveals();
       setupBackToTop();
